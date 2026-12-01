@@ -494,6 +494,42 @@ font-size: 0.95rem !important;
   border-radius: 12px !important;
 }
 
+.hole-grid { margin: 0 0 10px; }
+.hole-grid-rows { display: grid; gap: 5px; }
+.hole-grid-row { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 4px; }
+.hole-grid-cell {
+  min-width: 0;
+  min-height: 46px;
+  padding: 2px 0;
+  border-radius: 9px;
+  border: 2px solid #64748b;
+  background: #1f2937;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  line-height: 1;
+}
+.hole-grid-cell .num { font-size: 14px; font-weight: 900; }
+.hole-grid-cell .mark { font-size: 11px; font-weight: 900; }
+.hole-grid-cell .play { font-size: 8px; color: #cbd5e1; }
+.hole-grid-cell:disabled { opacity: 1; color: #e2e8f0; }
+.hole-grid-cell.finished { background: #14532d; border-color: #22c55e; border-style: solid; }
+.hole-grid-cell.current { background: #1d4ed8; border-color: #bfdbfe; border-style: solid; box-shadow: inset 0 0 0 1px #bfdbfe; }
+.hole-grid-cell.next { box-shadow: inset 0 0 0 1px #94a3b8; }
+.hole-grid-cell.editing { background: #92400e; border-color: #fcd34d; border-style: dashed; }
+.hole-grid-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 8px; font-size: 11px; color: #cbd5e1; }
+.hole-grid-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.hole-grid-legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; border: 2px solid #64748b; background: #1f2937; }
+.hole-grid-legend .l-finished { background: #14532d; border-color: #22c55e; }
+.hole-grid-legend .l-current { background: #1d4ed8; border-color: #bfdbfe; }
+.hole-grid-legend .l-editing { background: #92400e; border-color: #fcd34d; border-style: dashed; }
+.hole-grid-nav { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; margin-top: 10px; }
+.hole-grid-hint { text-align: center; font-size: 12px; color: #b6c2e6; }
+.hole-grid-actions { display: flex; gap: 8px; margin-top: 8px; }
+.hole-grid-actions button { flex: 1; }
+
 /* CONTROL-BAR BUTTONS — ~30% SMALLER AND MORE SUBTLE */
 .control-bar {
   padding: 0.4rem 0 !important;
@@ -675,6 +711,16 @@ let holeSequence = [];
 let cloudRounds = [];
 let debugMode = false;
 const ENABLE_WALT_SHADOW_TEXT = true;
+const USE_HOLE_GRID_NAV = (() => {
+  try {
+    if (new URLSearchParams(location.search).get('oldNav') === '1') return false;
+    if (localStorage.getItem('bbb_old_nav') === '1') return false;
+  } catch (e) {}
+  return true;
+})();
+let editingHole = false;
+let editOriginHole = null;
+let editDraftScores = null;
 
 // === CSV PARSER ===
 // === END GLOBALS ===
@@ -856,6 +902,7 @@ function startRoundWithHole(startHole) {
   currentHole = startHole;
   finishedHoles.clear();
   holeSequence = [];   // Will be built as holes are finished
+  resetGridEditState();
 
   // Initialize scores
   players.forEach(p => {
@@ -1019,7 +1066,7 @@ players.push({ ...player, scores: Array(HOLES).fill(null).map(() => ({})), gir: 
 // === END FUNCTION ===
 
 // === save alias ===
-function save() { saveRoundLocal({ players, currentHole, currentCourse, finishedHoles, holeSequence, scores: players.reduce((o,p)=>{o[p.name]=p.scores;return o},{}) }); }
+function save() { saveRoundLocal({ players, currentHole, currentCourse, finishedHoles, holeSequence, editingHole, editOriginHole, editDraftScores, scores: players.reduce((o,p)=>{o[p.name]=p.scores;return o},{}) }); }
 
 // === hideAll ===
 function hideAll() {
@@ -1105,6 +1152,122 @@ function sortPlayersAlphabetically() {
     }
 // === END FUNCTION ===
 
+function ordinalLabel(n) {
+  const suffix = n % 100 >= 11 && n % 100 <= 13 ? 'th' : (n % 10 === 1 ? 'st' : n % 10 === 2 ? 'nd' : n % 10 === 3 ? 'rd' : 'th');
+  return n + suffix;
+}
+
+function resetGridEditState() {
+  editingHole = false;
+  editOriginHole = null;
+  editDraftScores = null;
+}
+
+function getPlayOrder() {
+  const start = holeSequence.length > 0 ? holeSequence[0] : (currentHole >= 10 ? 10 : 1);
+  if (start === 10) return [10,11,12,13,14,15,16,17,18,1,2,3,4,5,6,7,8,9];
+  return [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+}
+
+function getNextOpenHole() {
+  return getPlayOrder().find(h => !finishedHoles.has(h)) || null;
+}
+
+function getHoleStatus(hole) {
+  if (editingHole && hole === currentHole) return { key: 'editing', label: 'Editing', mark: '✎' };
+  if (hole === currentHole) return { key: 'current', label: 'Current', mark: '●' };
+  if (finishedHoles.has(hole)) return { key: 'finished', label: 'Finished', mark: '✓' };
+  if (hole === getNextOpenHole()) return { key: 'next', label: 'Next open', mark: '○' };
+  return { key: 'open', label: 'Open', mark: '○' };
+}
+
+function canJumpToHole(hole) {
+  if (editingHole) return false;
+  const status = getHoleStatus(hole);
+  return status.key === 'finished' || status.key === 'next';
+}
+
+function snapshotHoleScores(hole) {
+  const idx = hole - 1;
+  return players.map(p => ({ name: p.name, scores: { ...(p.scores[idx] || {}) } }));
+}
+
+function restoreHoleScores(hole, snapshot) {
+  if (!snapshot) return;
+  const idx = hole - 1;
+  snapshot.forEach(entry => {
+    const player = players.find(p => p.name === entry.name);
+    if (player) player.scores[idx] = { ...entry.scores };
+  });
+}
+
+function renderHoleGrid() {
+  const wrap = document.getElementById('holeGridWrap');
+  if (!wrap || !USE_HOLE_GRID_NAV) return;
+  const order = getPlayOrder();
+  const rows = [order.slice(0, 9), order.slice(9, 18)];
+  const html = rows.map(row => '<div class="hole-grid-row" aria-label="Play order holes ' + row[0] + ' to ' + row[row.length - 1] + '">' +
+    row.map(hole => {
+      const status = getHoleStatus(hole);
+      const pos = order.indexOf(hole) + 1;
+      const jumpAttr = canJumpToHole(hole) && hole !== currentHole ? 'data-jump-hole="' + hole + '"' : 'disabled';
+      return '<button class="hole-grid-cell ' + status.key + '" ' + jumpAttr +
+        ' aria-label="Hole ' + hole + ', ' + status.label + ', played ' + ordinalLabel(pos) + '">' +
+        '<span class="num">' + hole + '</span>' +
+        '<span class="mark" aria-hidden="true">' + status.mark + '</span>' +
+        '<span class="play">p' + pos + '</span></button>';
+    }).join('') + '</div>').join('');
+  document.getElementById('holeGridRows').innerHTML = html;
+  document.getElementById('holeGridHint').textContent =
+    'Hole ' + currentHole + ' · played ' + ordinalLabel(order.indexOf(currentHole) + 1) + ' of 18 · ' + finishedHoles.size + '/18 finished';
+}
+
+function jumpToHole(hole) {
+  if (!canJumpToHole(hole) || hole === currentHole) return;
+  currentHole = hole;
+  updateHole();
+  updateCourseInfoBar();
+}
+
+function stepGridHole(direction) {
+  if (editingHole || !finishedHoles.has(currentHole)) return;
+  const order = getPlayOrder();
+  const nextOpen = getNextOpenHole();
+  const seq = order.filter(h => finishedHoles.has(h));
+  if (nextOpen !== null && nextOpen !== currentHole && !finishedHoles.has(nextOpen)) seq.push(nextOpen);
+  if (seq.indexOf(currentHole) === -1) return;
+  let idx = seq.indexOf(currentHole) + direction;
+  if (idx < 0) idx = seq.length - 1;
+  if (idx >= seq.length) idx = 0;
+  jumpToHole(seq[idx]);
+}
+
+function startGridEdit() {
+  if (!finishedHoles.has(currentHole) || editingHole) return;
+  editingHole = true;
+  editOriginHole = currentHole;
+  editDraftScores = snapshotHoleScores(currentHole);
+  finishedHoles.delete(currentHole);
+  precomputeAllTotals();
+  updateHole();
+}
+
+function cancelGridEdit() {
+  if (!editingHole) return;
+  restoreHoleScores(currentHole, editDraftScores);
+  finishedHoles.add(currentHole);
+  currentHole = editOriginHole || currentHole;
+  resetGridEditState();
+  precomputeAllTotals();
+  updateHole();
+  updateCourseInfoBar();
+}
+
+function saveGridEdit() {
+  if (!editingHole) return;
+  finishCurrentHole();
+}
+
 // === updateNavButtons ===
     function updateNavButtons() {
       const prevBtn = document.getElementById('prevHole');
@@ -1123,6 +1286,14 @@ function sortPlayersAlphabetically() {
 
       if (prevBtn) prevBtn.disabled = !canPrev;
       if (nextBtn) nextBtn.disabled = !canNext;
+
+      if (USE_HOLE_GRID_NAV) {
+        const gridPrev = document.getElementById('gridPrevHole');
+        const gridNext = document.getElementById('gridNextHole');
+        const gridCanMove = !editingHole && finishedHoles.has(currentHole);
+        if (gridPrev) gridPrev.disabled = !gridCanMove;
+        if (gridNext) gridNext.disabled = !gridCanMove;
+      }
 
       console.log('Nav buttons updated - settled:', holeSettled, '| Prev:', canPrev, '| Next:', canNext);
     }
@@ -1317,6 +1488,9 @@ if (player) player.scores = round.scores[name];
   holeSequence = round.holeSequence && round.holeSequence.length > 0
 ? round.holeSequence
 : [];
+  editingHole = !!round.editingHole && round.editOriginHole !== null && round.editOriginHole !== undefined;
+  editOriginHole = editingHole ? round.editOriginHole : null;
+  editDraftScores = editingHole ? round.editDraftScores || null : null;
   inRound = true;
   hideAll();
   els.game.classList.remove('hidden');
@@ -1490,6 +1664,23 @@ function updateHole() {
 
   if (finishBtn) finishBtn.classList.toggle('hidden', isFinished);
   if (editBtn)   editBtn.classList.toggle('hidden', !isFinished);
+
+  const legacyNav = document.getElementById('legacyNavButtons');
+  const gridWrap = document.getElementById('holeGridWrap');
+  if (legacyNav) legacyNav.classList.toggle('hidden', USE_HOLE_GRID_NAV);
+  if (gridWrap) gridWrap.classList.toggle('hidden', !USE_HOLE_GRID_NAV);
+
+  if (USE_HOLE_GRID_NAV) {
+    renderHoleGrid();
+    const gridEdit = document.getElementById('gridEditHole');
+    const gridFinish = document.getElementById('gridFinishHole');
+    const gridSave = document.getElementById('gridSaveEdit');
+    const gridCancel = document.getElementById('gridCancelEdit');
+    if (gridEdit) gridEdit.classList.toggle('hidden', !isFinished || editingHole);
+    if (gridFinish) gridFinish.classList.toggle('hidden', isFinished || editingHole);
+    if (gridSave) gridSave.classList.toggle('hidden', !editingHole);
+    if (gridCancel) gridCancel.classList.toggle('hidden', !editingHole);
+  }
 
 const carryIn = getCarryInForHole(currentHole);
   renderTable(carryIn, isFinished);
@@ -1819,6 +2010,8 @@ function finishCurrentHole() {
     if (!ok) return;
   }
 
+  const gridReturnHole = editingHole ? editOriginHole : null;
+
   finishedHoles.add(currentHole);
   
    // ADD THIS LINE - track play order for wrap-around carry
@@ -1832,6 +2025,10 @@ holeSequence.push(currentHole);
 
   // FULL iOS-PROOF REPAINT — this is the bulletproof version
   setTimeout(() => {
+if (gridReturnHole) {
+  currentHole = gridReturnHole;
+  resetGridEditState();
+}
 updateHole();                    // Re-renders table + checkboxes
 updateNavButtons();              // Enables Next/Prev buttons
 renderTable(getCarryInForHole(currentHole), true);  // Final visual state
@@ -2035,6 +2232,7 @@ function resetRound() {
  currentHole = 1;
  finishedHoles.clear();
  holeSequence = [];
+ resetGridEditState();
  }
 
 // Push one round to the backend. Returns {ok, error} and never throws, so the
@@ -2097,6 +2295,9 @@ currentHole,
 currentCourse,
 finishedHoles: Array.from(finishedHoles),
 holeSequence: holeSequence,
+editingHole,
+editOriginHole,
+editDraftScores,
 scores: players.reduce((acc, p, i) => {
   acc[p.name] = p.scores;
   return acc;
@@ -2167,6 +2368,27 @@ function attachFinishHoleListener() {
   btn.onclick = finishCurrentHole; // direct assignment — never fails
 }
 
+function attachGridListeners() {
+  if (!USE_HOLE_GRID_NAV) return;
+  const gridPrev = document.getElementById('gridPrevHole');
+  const gridNext = document.getElementById('gridNextHole');
+  const gridEdit = document.getElementById('gridEditHole');
+  const gridFinish = document.getElementById('gridFinishHole');
+  const gridSave = document.getElementById('gridSaveEdit');
+  const gridCancel = document.getElementById('gridCancelEdit');
+  const gridRows = document.getElementById('holeGridRows');
+  if (gridPrev) gridPrev.onclick = () => stepGridHole(-1);
+  if (gridNext) gridNext.onclick = () => stepGridHole(1);
+  if (gridEdit) gridEdit.onclick = startGridEdit;
+  if (gridFinish) gridFinish.onclick = finishCurrentHole;
+  if (gridSave) gridSave.onclick = saveGridEdit;
+  if (gridCancel) gridCancel.onclick = cancelGridEdit;
+  if (gridRows) gridRows.onclick = event => {
+    const cell = event.target.closest('[data-jump-hole]');
+    if (cell) jumpToHole(Number(cell.dataset.jumpHole));
+  };
+}
+
 function attachNavListeners() {
   // NOTE: use onclick (NOT addEventListener). These are attached from both
   // startRoundWithHole() and resumeRound(); addEventListener would stack a
@@ -2174,6 +2396,7 @@ function attachNavListeners() {
   const prev = document.getElementById('prevHole');
   if (prev) {
     prev.onclick = () => {
+      if (USE_HOLE_GRID_NAV) return;
       if (!finishedHoles.has(currentHole)) return;
       // Step back by POSITION IN THE ORDER PLAYED, not by hole number. In a
       // back-nine-first round the sequence is [10..18,1..9], so hole 1 is the
@@ -2206,6 +2429,7 @@ function attachNavListeners() {
   const next = document.getElementById('nextHole');
   if (next) {
     next.onclick = () => {
+      if (USE_HOLE_GRID_NAV) return;
       if (!finishedHoles.has(currentHole)) return;
       const seq = holeSequence.length > 0
         ? holeSequence
@@ -2226,6 +2450,7 @@ function attachNavListeners() {
   const edit = document.getElementById('editHole');
   if (edit) {
     edit.onclick = () => {
+      if (USE_HOLE_GRID_NAV) return;
       if (!finishedHoles.has(currentHole)) return;
       finishedHoles.delete(currentHole);
       // Keep the hole in its original play-order position. Removing it here
@@ -2235,6 +2460,8 @@ function attachNavListeners() {
       console.log('EDIT MODE - re-finish this hole before moving on');
     };
   }
+
+  attachGridListeners();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -2463,11 +2690,32 @@ BBB Golf
 <!-- Top Navigation Bar -->
 <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;">
   <h3 id="holeDisplay"></h3>
-  <div>
+  <div id="legacyNavButtons">
     <button id="prevHole">Prev</button>
     <button id="nextHole">Next</button>
     <button id="editHole" class="hidden">Edit</button>
     <button id="finishHole">Finish Hole</button>
+  </div>
+</div>
+
+<div id="holeGridWrap" class="hole-grid hidden">
+  <div id="holeGridRows" class="hole-grid-rows"></div>
+  <div class="hole-grid-legend">
+    <span><i class="l-finished"></i>✓ Finished</span>
+    <span><i class="l-current"></i>● Current</span>
+    <span><i></i>○ Open</span>
+    <span><i class="l-editing"></i>✎ Editing</span>
+  </div>
+  <div class="hole-grid-nav">
+    <button id="gridPrevHole">Prev</button>
+    <div id="holeGridHint" class="hole-grid-hint"></div>
+    <button id="gridNextHole">Next</button>
+  </div>
+  <div class="hole-grid-actions">
+    <button id="gridEditHole">Edit this hole</button>
+    <button id="gridFinishHole">Save and finish hole</button>
+    <button id="gridSaveEdit" class="hidden">Save changes</button>
+    <button id="gridCancelEdit" class="hidden">Cancel</button>
   </div>
 </div>
 
