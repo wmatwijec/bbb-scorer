@@ -1809,6 +1809,16 @@ updateHole();
   }
 
 function finishCurrentHole() {
+  const holeIdx = currentHole - 1;
+  const hasAnyPoint = players.some(p => {
+    const s = p.scores[holeIdx] || {};
+    return !!(s.firstOn || s.closest || s.putt);
+  });
+  if (!hasAnyPoint) {
+    const ok = confirm(`No points marked for Hole ${currentHole}. Finish anyway?`);
+    if (!ok) return;
+  }
+
   finishedHoles.add(currentHole);
   
    // ADD THIS LINE - track play order for wrap-around carry
