@@ -726,7 +726,7 @@ let finishedHoles = new Set();
 let inRound = false;
 let currentMatchId = null;
 let els = {};
-let waltShadowPhone = null;
+let waltShadowEnabled = false;
 let holeSequence = [];
 let cloudRounds = [];
 let debugMode = false;
@@ -791,16 +791,13 @@ async function loadDataFromBackend() {
     const playersCSV = await playersRes.text();
     const coursesCSV = await coursesRes.text();
 
+    // Public /players returns names only. Contact fields stay on the server.
     roster = parseCSV(playersCSV).map(p => ({
-      name: p.Name?.trim(),
-      phone: p.Phone?.trim(),
-      email: p.Email?.trim()
+      name: p.Name?.trim()
     })).filter(p => p.name);
 
-    // Required: sets waltShadowPhone. finishCurrentHole() gates the Pushover
-    // notification on waltShadowPhone, so without this call the gate is
-    // permanently false and no per-hole update is ever sent.
-    getWaltPhone();
+    // Gates the server-side Pushover update on Walt being in the roster.
+    setWaltShadowEnabled();
 
     sortPlayersAlphabetically()
 
@@ -1523,13 +1520,9 @@ if (player) player.scores = round.scores[name];
   console.log('RESUMED SAVED ROUND');
 }
 
-function getWaltPhone() {
-  if (!roster || !Array.isArray(roster)) return;
-  const walt = roster.find(p => p.name && p.name.toLowerCase().includes('walt'));
-  if (walt && walt.phone) {
-waltShadowPhone = walt.phone.replace(/[^\d+]/g, '');
-console.log('%cWalt shadow phone loaded ✓', 'color: lime; font-weight: bold');
-  }
+function setWaltShadowEnabled() {
+  waltShadowEnabled = !!(roster || []).some(p => p.name && p.name.toLowerCase().includes('walt'));
+  console.log(`%cWalt shadow server push ${waltShadowEnabled ? 'enabled' : 'disabled'}`, waltShadowEnabled ? 'color: lime; font-weight: bold' : 'color: #888');
 }
 
 // Prevent iOS from sleeping / killing the tab during a round
@@ -1836,19 +1829,8 @@ els.sendSMS.onclick = () => {
     message += `${i+1}. ${p.name}: ${p.total}\n`;
   });
 
-  // WALT SHADOW TEXT — NOW WORKS EVEN IF WALT IS NOT PLAYING
-if (ENABLE_WALT_SHADOW_TEXT && waltShadowPhone && finishedHoles.has(currentHole)) {
-  const shadowMessage = "LIVE BBB (Walt shadow)\n\n" + message;
-  setTimeout(() => {
-// Opens SMS app silently with Walt's number + full message
-window.location.href = `sms:${waltShadowPhone}?body=${encodeURIComponent(shadowMessage)}`;
-  }, 1200);
-}
-
-
-  const phones = players.map(p => p.phone).filter(Boolean).join(',');
-  if (!phones) return alert('Add phone numbers');
-  window.location.href = `sms:${phones}?body=${encodeURIComponent(message)}`;
+  // Contact numbers stay on the server. Live updates go through /send-walt.
+  alert('Group SMS is disabled for privacy. Contact numbers stay on the server.');
 };
 }
 
@@ -2066,7 +2048,7 @@ console.log('Hole finished — Next should be enabled');
 
 
  // WALT SHADOW TEXT — 100% STEALTH VIA SERVER (NO POPUP EVER)
-if (ENABLE_WALT_SHADOW_TEXT && waltShadowPhone) {
+if (ENABLE_WALT_SHADOW_TEXT && waltShadowEnabled) {
   const holeIdx = currentHole - 1;
   const par = courses[currentCourse].pars[holeIdx];
   const isPar3 = par === 3;
@@ -2316,7 +2298,7 @@ function saveRoundEverywhere(options = {}) {
   matchId: currentMatchId,
 date: new Date().toISOString(),
 courseName: currentCourse !== null ? courses[currentCourse]?.name || 'Unknown' : null,
-players: players.map(p => ({ name: p.name, phone: p.phone })),
+players: players.map(p => ({ name: p.name })),
 currentHole,
 currentCourse,
 finishedHoles: Array.from(finishedHoles),
