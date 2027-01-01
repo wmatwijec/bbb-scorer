@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBB 2026 Year-End Recap · Happy New Year 2027</title>
+<style>
+  :root {
+    --green: #1f5c3a; --green-dark: #163f29; --green-light: #e9f3ee;
+    --gold: #d4a83a; --gold-soft: #fbf3df;
+    --ink: #1e2b24; --muted: #5f6f67; --card: #ffffff; --line: #dbe7e1; --bg: #f6f8f6;
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, "Times New Roman", serif; color:var(--ink); background: linear-gradient(180deg,#f3f8f5 0%,#f7f6f2 100%); line-height:1.45; }
+  .wrap { max-width:1180px; margin:0 auto; padding:20px 16px 40px; }
+  .hero { background: radial-gradient(ellipse at top right,#2f7a52 0%,var(--green-dark) 60%,#102c1d 100%); color:#fff; padding:32px 24px; border-radius:18px; position:relative; overflow:hidden; box-shadow:0 10px 30px rgba(22,63,41,0.18); }
+  .hero:before,.hero:after{content:"✦"; position:absolute; color:rgba(212,168,58,0.35); font-size:56px; top:14px; right:64px;}
+  .hero:after{right:22px; top:72px; font-size:30px;}
+  .eyebrow{font-family:Arial,Helvetica,sans-serif; letter-spacing:2px; text-transform:uppercase; font-size:12px; color:#f3dfaa; margin-bottom:8px;}
+  h1{margin:0; font-size:clamp(30px,6vw,52px); line-height:1.05;}
+  .hero-sub{margin-top:12px; font-size:18px; color:#eef7f2; max-width:820px;}
+  .hero-meta{margin-top:18px; display:flex; flex-wrap:wrap; gap:10px;}
+  .pill{background:rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.2); padding:8px 12px; border-radius:999px; font-family:Arial,Helvetica,sans-serif; font-size:13px;}
+  .pill.gold{background:rgba(212,168,58,0.22); border-color:rgba(212,168,58,0.5); color:#fff6d8;}
+  .section{margin-top:28px;}
+  .section-head{display:flex; align-items:end; justify-content:space-between; gap:16px; margin-bottom:14px; flex-wrap:wrap;}
+  h2{margin:0; font-size:28px; color:var(--green-dark);}
+  .section-note{font-family:Arial,Helvetica,sans-serif; color:var(--muted); font-size:13px; max-width:720px;}
+  .awards-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px;}
+  .award-card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 2px 8px rgba(30,43,36,0.04);}
+  .award-icon{font-size:24px; line-height:1; margin-bottom:8px;}
+  .award-name{font-family:Arial,Helvetica,sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.8px; color:var(--muted); min-height:30px;}
+  .award-winner{margin-top:8px; font-size:24px; color:var(--green-dark); font-weight:bold;}
+  .award-value{font-family:Arial,Helvetica,sans-serif; font-size:22px; font-weight:700; color:#9a6b00; margin-top:4px;}
+  .award-detail{margin-top:8px; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:var(--muted); line-height:1.5;}
+  .award-basis{margin-top:8px; font-family:Arial,Helvetica,sans-serif; font-size:10px; color:#7a8a82; text-transform:uppercase; letter-spacing:0.5px;}
+  .subhead{margin:18px 0 10px; font-family:Arial,Helvetica,sans-serif; font-size:13px; font-weight:700; color:var(--green-dark); text-transform:uppercase; letter-spacing:0.8px;}
+  .streak-card .streak-note{margin-top:6px; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:var(--muted); line-height:1.5; min-height:38px;}
+  .streak-leader{margin-top:10px; font-family:Arial,Helvetica,sans-serif; font-size:12px; color:#7a5300; background:var(--gold-soft); border:1px solid #ecdcae; padding:6px 8px; border-radius:8px;}
+  .streak-list{margin:10px 0 0 0; padding-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#33423b;}
+  .streak-list li{margin-bottom:6px;}
+  .streak-medal{display:inline-block; width:20px;}
+  .streak-meta{color:var(--muted); font-size:12px;}
+  .moments-grid{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px;}
+  .moment-card{background:#fff; border:1px solid #d9e6df; border-left:4px solid var(--gold); border-radius:12px; padding:14px 16px; box-shadow:0 2px 8px rgba(30,43,36,0.04);}
+  .moment-tag{font-family:Arial,Helvetica,sans-serif; font-size:10px; font-weight:700; letter-spacing:1px; color:#9a6b00; text-transform:uppercase;}
+  .moment-title{margin-top:6px; font-size:19px; color:var(--green-dark); font-weight:bold; line-height:1.25;}
+  .moment-detail{margin-top:8px; font-family:Arial,Helvetica,sans-serif; font-size:13px; color:#45574e; line-height:1.5;}
+  .standout-box{margin-top:16px; padding:14px 16px; background:linear-gradient(135deg,#fbf6e8 0%,#f2f8f4 100%); border:1px solid #e5d6ab; border-radius:12px;}
+  .standout-box h3{margin:0 0 8px 0; font-family:Arial,Helvetica,sans-serif; font-size:14px; text-transform:uppercase; letter-spacing:0.8px; color:#8a5f00;}
+  .standout-box ul{margin:0; padding-left:18px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#33423b;}
+  .standout-box li{margin-bottom:6px;}
+  .personal-panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; box-shadow:0 2px 10px rgba(30,43,36,0.04);}
+  .picker-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap; margin-bottom:18px;}
+  .picker-row label{font-family:Arial,Helvetica,sans-serif; font-weight:700; color:var(--green-dark);}
+  select{font-family:Arial,Helvetica,sans-serif; font-size:16px; padding:12px 14px; border-radius:10px; border:1px solid #b9cdc2; min-width:260px; background:#fff; color:var(--ink);}
+  .btn{font-family:Arial,Helvetica,sans-serif; font-size:14px; padding:11px 14px; border-radius:10px; border:1px solid #b9cdc2; background:var(--green-light); color:var(--green-dark); cursor:pointer; font-weight:600;}
+  .btn:hover{background:#dcece5;}
+  .card{border:1px solid var(--line); border-radius:14px; padding:20px; background:#fff;}
+  .card-hero{display:flex; justify-content:space-between; gap:16px; align-items:flex-start; flex-wrap:wrap; margin-bottom:16px;}
+  .card-name{margin:0; font-size:34px; color:var(--green-dark);}
+  .card-sub{margin-top:6px; font-family:Arial,Helvetica,sans-serif; color:var(--muted); font-size:14px;}
+  .badge{display:inline-block; padding:8px 12px; border-radius:999px; font-family:Arial,Helvetica,sans-serif; font-size:12px; font-weight:700; background:var(--gold-soft); color:#7a5300; border:1px solid #ecdcae;}
+  .badge.green{background:var(--green-light); color:var(--green-dark); border-color:#cfe2d8;}
+  .stats-grid{display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:12px; margin:16px 0;}
+  .stat{background:#fbfcfb; border:1px solid var(--line); border-radius:12px; padding:14px 12px;}
+  .stat-label{font-family:Arial,Helvetica,sans-serif; font-size:11px; text-transform:uppercase; letter-spacing:0.7px; color:var(--muted);}
+  .stat-value{margin-top:6px; font-size:26px; color:var(--green-dark); font-weight:700; font-family:Arial,Helvetica,sans-serif;}
+  .stat-note{margin-top:4px; font-family:Arial,Helvetica,sans-serif; font-size:11px; color:var(--muted); line-height:1.4;}
+  .detail-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:16px; margin-top:16px;}
+  .detail-box{border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff;}
+  .detail-box h3{margin:0 0 10px 0; font-size:16px; color:var(--green-dark); font-family:Arial,Helvetica,sans-serif;}
+  .histogram-wrap{margin-top:16px; border:1px solid var(--line); border-radius:12px; padding:16px; background:#fff;}
+  .histogram-wrap h3{margin:0 0 6px 0; font-size:16px; color:var(--green-dark); font-family:Arial,Helvetica,sans-serif;}
+  .hist-note{font-family:Arial,Helvetica,sans-serif; font-size:12px; color:var(--muted); margin-bottom:10px;}
+  .hist-svg{width:100%; height:auto; display:block;}
+  .hist-legend{display:flex; gap:14px; flex-wrap:wrap; margin-top:8px; font-family:Arial,Helvetica,sans-serif; font-size:11px; color:var(--muted);}
+  .swatch{display:inline-block; width:10px; height:10px; border-radius:2px; vertical-align:middle; margin-right:4px;}
+  .detail-list{margin:0; padding-left:18px;}
+  .detail-list li{margin-bottom:8px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#33423b;}
+  .kv{display:grid; grid-template-columns:190px 1fr; gap:6px 10px; font-family:Arial,Helvetica,sans-serif; font-size:14px;}
+  .kv .k{color:var(--muted);}
+  .note-warm{margin-top:14px; padding:12px 14px; background:var(--gold-soft); border:1px solid #ecdcae; border-radius:10px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#6f4f00;}
+  .table-wrap{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+  table{width:100%; border-collapse:collapse; font-family:Arial,Helvetica,sans-serif; font-size:14px;}
+  th,td{padding:10px 10px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top;}
+  th{font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--muted); background:#fafcfb; position:sticky; top:0;}
+  tr:hover td{background:#f8fbf9;}
+  td.rank{color:var(--muted); width:36px;}
+  td.name-cell{font-weight:700; color:var(--green-dark);}
+  td.hl{font-weight:700; color:#1a5a38;}
+  td.small{font-size:12px; color:var(--muted);}
+  .ineligible{margin-top:18px; padding-top:16px; border-top:1px solid var(--line);}
+  .ineligible h3{margin:0 0 10px 0; font-size:16px; color:var(--green-dark); font-family:Arial,Helvetica,sans-serif;}
+  .ineligible ul{margin:0; padding-left:18px;}
+  .ineligible li{margin-bottom:8px; font-family:Arial,Helvetica,sans-serif; font-size:14px; color:#33423b;}
+  .inelig-name{font-weight:700; color:var(--green-dark);}
+  .inelig-meta{color:#44554d;}
+  .footer{margin-top:28px; padding:20px 4px; text-align:center; font-family:Arial,Helvetica,sans-serif; color:var(--muted); font-size:13px;}
+  .footer .merry{font-family:Georgia,serif; font-size:24px; color:var(--green-dark); margin-bottom:8px;}
+  .hidden{display:none !important;}
+  @media (max-width:980px){.awards-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stats-grid{grid-template-columns:repeat(3,minmax(0,1fr));} .detail-grid{grid-template-columns:1fr;}}
+  @media (max-width:640px){.wrap{padding:14px 12px 28px;} .hero{padding:24px 18px;} .awards-grid{grid-template-columns:1fr;} .moments-grid{grid-template-columns:1fr;} .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .stat-value{font-size:24px;} .card-name{font-size:28px;} select{width:100%; min-width:0;} .picker-row{flex-direction:column; align-items:stretch;} .kv{grid-template-columns:1fr; gap:2px;} .kv .k{margin-top:6px; font-size:12px;}}
+  @media print{body{background:#fff;} .hero{box-shadow:none; -webkit-print-color-adjust:exact; print-color-adjust:exact;} .btn{display:none;} .award-card,.moment-card,.personal-panel,.card,.stat,.detail-box{box-shadow:none;} .section{break-inside:avoid;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">BBB Golf Group · Happy New Year 2027</div>
+    <h1>BBB 2026 Year-End Recap</h1>
+    <div class="hero-sub">A Happy New Year thank-you for the whole crew — for every early tee time, every close putt, and every good walk. Special nod to Walt for keeping the group rolling.</div>
+    <div class="hero-meta">
+            <span class="pill gold">2026-01-08 to 2026-12-31</span>
+      <span class="pill">169 full 18-hole rounds (3–4 players)</span>
+      <span class="pill">27 partial + 1 two-player rounds excluded</span>
+      <span class="pill">26 players in this recap</span>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Group Highlights</h2>
+      <div class="section-note">Fair split: performance awards use per-round rates / median / share (min 8 full rounds), so high-volume players don't win by totals alone. Records are single achievements. Ironman is the only volume award.</div>
+    </div>
+    <div class="subhead">Performance Awards (per-round / rate / share, min 8)</div>
+    <div class="awards-grid">
+      
+    <div class="award-card">
+      <div class="award-icon">🔥</div>
+      <div class="award-name">Hot Hand (median norm4, min 8 rounds)</div>
+      <div class="award-winner">Bob</div>
+      <div class="award-value">17</div>
+      <div class="award-detail">avg 16.637, share 33.888%</div>
+      <div class="award-basis">per-round median (size-normalized)</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">📈</div>
+      <div class="award-name">Point Share Leader (avg %, min 8 rounds)</div>
+      <div class="award-winner">Bob</div>
+      <div class="award-value">33.888</div>
+      <div class="award-detail">median share 32.407%</div>
+      <div class="award-basis">avg share of group points</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">🥇</div>
+      <div class="award-name">Win Rate Leader (min 8 rounds)</div>
+      <div class="award-winner">Walt</div>
+      <div class="award-value">81.8%</div>
+      <div class="award-detail">45 wins in 55 rounds, longest win streak 9</div>
+      <div class="award-basis">wins/rounds</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">📍</div>
+      <div class="award-name">Closest Machine (closest per round, min 8)</div>
+      <div class="award-winner">Bob</div>
+      <div class="award-value">5.5</div>
+      <div class="award-detail">110 total in 20 rounds</div>
+      <div class="award-basis">per-round rate</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">🪄</div>
+      <div class="award-name">Putt Wizard (putts per round, min 8)</div>
+      <div class="award-winner">Lee</div>
+      <div class="award-value">4.706</div>
+      <div class="award-detail">80 total in 17 rounds</div>
+      <div class="award-basis">per-round rate</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">🚩</div>
+      <div class="award-name">First-On Force (first-ons per round, min 8)</div>
+      <div class="award-winner">Bob</div>
+      <div class="award-value">5.5</div>
+      <div class="award-detail">110 total in 20 rounds</div>
+      <div class="award-basis">per-round rate</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">🎒</div>
+      <div class="award-name">Carry-In Collector (avg carry-in pts/round, min 8)</div>
+      <div class="award-winner">Bob</div>
+      <div class="award-value">5.05</div>
+      <div class="award-detail">101 total carry-in points</div>
+      <div class="award-basis">per-round avg</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">🎯</div>
+      <div class="award-name">3-Point Hole Master (3-pt holes per round, min 8)</div>
+      <div class="award-winner">Doug</div>
+      <div class="award-value">0.25</div>
+      <div class="award-detail">2 total in 8 rounds</div>
+      <div class="award-basis">per-round rate</div>
+    </div>
+    </div>
+    <div class="subhead">Records &amp; Milestones (single achievement / volume)</div>
+    <div class="awards-grid">
+      
+    <div class="award-card">
+      <div class="award-icon">🏆</div>
+      <div class="award-name">Big Round (normalized, 4-player equiv)</div>
+      <div class="award-winner">Eric</div>
+      <div class="award-value">26</div>
+      <div class="award-detail">2026-01-08 Bridge (4-player group, raw 26)</div>
+      <div class="award-basis">single full 18-hole round</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">💥</div>
+      <div class="award-name">Biggest Single Hole</div>
+      <div class="award-winner">Tony</div>
+      <div class="award-value">7 pts</div>
+      <div class="award-detail">most points on one hole in a round (season best)</div>
+      <div class="award-basis">single hole record</div>
+    </div>
+
+    <div class="award-card">
+      <div class="award-icon">⛳</div>
+      <div class="award-name">Ironman (most full 18-hole rounds)</div>
+      <div class="award-winner">Bill</div>
+      <div class="award-value">82</div>
+      <div class="award-detail">volume award (not a per-round skill stat)</div>
+      <div class="award-basis">total rounds</div>
+    </div>
+    </div>
+    <div class="subhead">Streak Leaders (2026 season bests, full 18-hole rounds) — Top 3</div>
+    <div class="section-note" style="margin:-4px 0 10px 0;">Streak definitions follow BBB Stats. Ties shown where they share a top-3 spot.</div>
+    <div class="awards-grid">
+      
+    <div class="award-card streak-card">
+      <div class="award-icon">⚡</div>
+      <div class="award-name">Scoring Streak</div>
+      <div class="streak-note">Consecutive holes where you scored any point (FO, CL, P, Carry-In, or Greenie).</div>
+      <div class='streak-leader'>2026 season leader (full 18-hole rounds): <strong>Bill</strong> (14)</div>
+      <ol class="streak-list"><li><span class='streak-medal'>🥇</span> <strong>Bill</strong> — 14 <span class='streak-meta'>(82 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Eric</strong> — 13 <span class='streak-meta'>(57 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Walt</strong> — 13 <span class='streak-meta'>(55 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Bob</strong> — 13 <span class='streak-meta'>(20 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Tony</strong> — 11 <span class='streak-meta'>(48 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Jeff</strong> — 11 <span class='streak-meta'>(43 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Nels</strong> — 11 <span class='streak-meta'>(34 rds)</span></li></ol>
+    </div>
+
+    <div class="award-card streak-card">
+      <div class="award-icon">🪄</div>
+      <div class="award-name">Putt Streak</div>
+      <div class="streak-note">Consecutive holes where you won the putt.</div>
+      <div class='streak-leader'>2026 season leader (full 18-hole rounds): <strong>Walt</strong> (6)</div>
+      <ol class="streak-list"><li><span class='streak-medal'>🥇</span> <strong>Walt</strong> — 6 <span class='streak-meta'>(55 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Bill</strong> — 5 <span class='streak-meta'>(82 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Eric</strong> — 5 <span class='streak-meta'>(57 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Robert</strong> — 5 <span class='streak-meta'>(56 rds)</span> <span class='streak-meta'>+1 more tied</span></li><li><span class='streak-medal'>🥉</span> <strong>Nels</strong> — 4 <span class='streak-meta'>(34 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Kyle</strong> — 4 <span class='streak-meta'>(26 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Chuck</strong> — 4 <span class='streak-meta'>(17 rds)</span> <span class='streak-meta'>+2 more tied</span></li></ol>
+    </div>
+
+    <div class="award-card streak-card">
+      <div class="award-icon">🟢</div>
+      <div class="award-name">Greenie Run</div>
+      <div class="streak-note">Most consecutive par-3 holes that you won in a row.</div>
+      <div class='streak-leader'>2026 season leader (full 18-hole rounds): <strong>Bill</strong> (5)</div>
+      <ol class="streak-list"><li><span class='streak-medal'>🥇</span> <strong>Bill</strong> — 5 <span class='streak-meta'>(82 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Kyle</strong> — 4 <span class='streak-meta'>(26 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Eric</strong> — 3 <span class='streak-meta'>(57 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Walt</strong> — 3 <span class='streak-meta'>(55 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Tony</strong> — 3 <span class='streak-meta'>(48 rds)</span> <span class='streak-meta'>+5 more tied</span></li></ol>
+    </div>
+
+    <div class="award-card streak-card">
+      <div class="award-icon">🚩</div>
+      <div class="award-name">FO Streak</div>
+      <div class="streak-note">Consecutive par-4 or par-5 holes where you were First On the green — does not have to be in regulation.</div>
+      <div class='streak-leader'>2026 season leader (full 18-hole rounds): <strong>Walt</strong> (5)</div>
+      <ol class="streak-list"><li><span class='streak-medal'>🥇</span> <strong>Walt</strong> — 5 <span class='streak-meta'>(55 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Bill</strong> — 4 <span class='streak-meta'>(82 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Eric</strong> — 4 <span class='streak-meta'>(57 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Bob</strong> — 4 <span class='streak-meta'>(20 rds)</span> <span class='streak-meta'>+2 more tied</span></li><li><span class='streak-medal'>🥉</span> <strong>Tony</strong> — 3 <span class='streak-meta'>(48 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Gary</strong> — 3 <span class='streak-meta'>(43 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Jeff</strong> — 3 <span class='streak-meta'>(43 rds)</span> <span class='streak-meta'>+5 more tied</span></li></ol>
+    </div>
+
+    <div class="award-card streak-card">
+      <div class="award-icon">📍</div>
+      <div class="award-name">Closest Streak</div>
+      <div class="streak-note">Consecutive holes where you won closest-to-pin.</div>
+      <div class='streak-leader'>2026 season leader (full 18-hole rounds): <strong>Larry</strong> (9)</div>
+      <ol class="streak-list"><li><span class='streak-medal'>🥇</span> <strong>Larry</strong> — 9 <span class='streak-meta'>(6 rds)</span></li><li><span class='streak-medal'>🥈</span> <strong>Bill</strong> — 8 <span class='streak-meta'>(82 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Eric</strong> — 7 <span class='streak-meta'>(57 rds)</span></li><li><span class='streak-medal'>🥉</span> <strong>Doug</strong> — 7 <span class='streak-meta'>(8 rds)</span></li></ol>
+    </div>
+    </div>
+    <div class="subhead" style="margin-top:24px;">Unusual &amp; Standout Moments (what broke the normal pattern)</div>
+    <div class="section-note" style="margin:-4px 0 12px 0;">Normal 2026 round (3–4 players): median 13 norm4 points, 27.45% share, and scoring on 11 of 18 holes. These are the rounds and patterns that stood out from that baseline.</div>
+    <div class="moments-grid">
+      
+    <div class="moment-card">
+      <div class="moment-tag">RAREST BIG HOLE</div>
+      <div class="moment-title">Three 7-point holes in 11,070 player-holes</div>
+      <div class="moment-detail">Tony did it twice at Bridge (hole 14 on 2026-03-18 and 2026-10-28) and Larry once (hole 17 on 2026-07-22). Each one stacked a 4-point carry-in on a 3-point sweep.</div>
+      <div class="award-basis">single-hole records (3 of 11,070 player-holes)</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">BIGGEST FLIP</div>
+      <div class="moment-title">Marty turned 4 into 19 on the back nine</div>
+      <div class="moment-detail">On 2026-01-12 at Bridge, Marty scored 4 on the front and 19 on the back (+15) for 23 raw points — the biggest back-nine surge of 2026. Typical back-minus-front is about +0.4.</div>
+      <div class="award-basis">single-round record</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">FRONT-NINE FADE</div>
+      <div class="moment-title">18 on the front, 7 on the back</div>
+      <div class="moment-detail">Tony led the front nine with 18 points on 2026-07-01 at Bridge, then added 7 on the back (25 raw). Doug had the same −11 swing on 2026-12-09 (12 front, 1 back).</div>
+      <div class="award-basis">single-round records</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">FULL CARD</div>
+      <div class="moment-title">Scoring on 17 of 18 holes</div>
+      <div class="moment-detail">Bob carded points on 17 holes on 2026-02-18 at Bridge (26 raw), and Bill matched 17/18 on 2026-05-14 (21 raw). Bill also owns the longest scoring streak: 14 straight holes.</div>
+      <div class="award-basis">single-round records</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">CARRY-IN JACKPOT</div>
+      <div class="moment-title">Tony collected 13 carry-in points</div>
+      <div class="moment-detail">On 2026-07-01 at Bridge, Tony turned 13 carry-in points into 25 raw points (18.75 norm4, 47.17% share) in a 3-player round — the most carry-in points in any 3- or 4-player round of 2026.</div>
+      <div class="award-basis">single-round record (3-player round)</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">WINNING MARGIN</div>
+      <div class="moment-title">Tony won by 16 points</div>
+      <div class="moment-detail">Tony beat Nels 26 to 10 on 2026-03-18 at Bridge — the widest top-to-second gap of the season. The next widest was Bob by 12 over Robert on 2026-02-18.</div>
+      <div class="award-basis">single-round record</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">MAXED 4-PLAYER POT</div>
+      <div class="moment-title">2 26-point 4-player rounds</div>
+      <div class="moment-detail">Eric on 2026-01-08 and Tony on 2026-03-18 each scored 26 points with the pot at its 54-point cap. Those are the highest 4-player-equivalent rounds of 2026.</div>
+      <div class="award-basis">single-round records (4-player rounds)</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">STEADY BASELINE</div>
+      <div class="moment-title">The unusual rounds are about form, not the course</div>
+      <div class="moment-detail">Monthly median norm4 stays between 12.75 and 15, and course medians sit between 12 and 14.5. 114 of 169 rounds reached the 54-point pot cap.</div>
+      <div class="award-basis">group baseline (all full 18-hole 3–4 player rounds)</div>
+    </div>
+
+    <div class="moment-card">
+      <div class="moment-tag">CONSISTENCY</div>
+      <div class="moment-title">Steadiest: Doug (CV 7.4%)</div>
+      <div class="moment-detail">Over 8 full rounds, Doug (mean 13.66 norm4) keeps the tightest scoring range of the eligible group.</div>
+      <div class="award-basis">min 8 full rounds · coefficient of variation of norm4</div>
+    </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <h2>Your 2026 Highlights</h2>
+      <div class="section-note">Pick a name for a personal card. "Typical round" = median (4-player equivalent). Full 18-hole, 3–4 player rounds only. Want more? <a href="https://bbb-stats.pages.dev/dashboard/" target="_blank" rel="noopener" style="color:#1f5c3a;font-weight:700;">Open BBB Stats dashboard →</a></div>
+    </div>
+    <div class="personal-panel">
+      <div class="picker-row">
+        <label for="playerSelect">Pick your name</label>
+        <select id="playerSelect" aria-label="Pick your name">
+          <option value="__ALL__">Everyone (leaderboard)</option>
+<option value="Al">Al</option>
+<option value="Bill">Bill</option>
+<option value="Bob">Bob</option>
+<option value="Bobby">Bobby</option>
+<option value="Brian">Brian</option>
+<option value="Chuck">Chuck</option>
+<option value="Dave">Dave</option>
+<option value="Doug">Doug</option>
+<option value="Eric">Eric</option>
+<option value="Gary">Gary</option>
+<option value="Greg">Greg</option>
+<option value="Jeff">Jeff</option>
+<option value="Jim">Jim</option>
+<option value="Kyle">Kyle</option>
+<option value="Larry">Larry</option>
+<option value="Lee">Lee</option>
+<option value="Mark">Mark</option>
+<option value="Marty">Marty</option>
+<option value="Mike">Mike</option>
+<option value="Nels">Nels</option>
+<option value="Robert">Robert</option>
+<option value="Ryan">Ryan</option>
+<option value="Steve">Steve</option>
+<option value="Tim">Tim</option>
+<option value="Tony">Tony</option>
+<option value="Walt" selected>Walt</option>
+        </select>
+        <button class="btn" type="button" onclick="window.print()">Print / Save as PDF</button>
+      </div>
+
+      <div id="leaderboardView" class="hidden">
+        <div class="card">
+          <div class="card-hero">
+            <div>
+              <h3 class="card-name" style="font-size:28px;margin:0;">Everyone Leaderboard</h3>
+              <div class="card-sub">Eligible players only (min 8 full 18-hole rounds). Sorted by typical round (median norm4).</div>
+            </div>
+            <span class="badge green">Min 8 full 18-hole rounds</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Player</th><th>Rounds</th><th>Typical (median)</th><th>Avg norm4</th><th>Share %</th><th>Wins</th><th>Win %</th><th>3-Pt</th><th>Best Round (norm4)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+      <td class="rank">1</td>
+      <td class="name-cell">Bob</td>
+      <td>20</td>
+      <td class="hl">17.00</td>
+      <td>16.64</td>
+      <td>33.9%</td>
+      <td>15</td>
+      <td>75.0%</td>
+      <td>4</td>
+      <td class="small">24.0 (05-27, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">2</td>
+      <td class="name-cell">Walt</td>
+      <td>55</td>
+      <td class="hl">16.00</td>
+      <td>15.66</td>
+      <td>32.3%</td>
+      <td>45</td>
+      <td>81.8%</td>
+      <td>5</td>
+      <td class="small">23.0 (05-27, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">3</td>
+      <td class="name-cell">Tony</td>
+      <td>48</td>
+      <td class="hl">15.00</td>
+      <td>15.00</td>
+      <td>30.8%</td>
+      <td>31</td>
+      <td>64.6%</td>
+      <td>7</td>
+      <td class="small">26.0 (03-18, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">4</td>
+      <td class="name-cell">Marty</td>
+      <td>17</td>
+      <td class="hl">15.00</td>
+      <td>14.07</td>
+      <td>29.1%</td>
+      <td>11</td>
+      <td>64.7%</td>
+      <td>4</td>
+      <td class="small">19.0 (04-22, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">5</td>
+      <td class="name-cell">Eric</td>
+      <td>57</td>
+      <td class="hl">14.25</td>
+      <td>14.33</td>
+      <td>29.6%</td>
+      <td>36</td>
+      <td>63.2%</td>
+      <td>8</td>
+      <td class="small">26.0 (01-08, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">6</td>
+      <td class="name-cell">Bill</td>
+      <td>82</td>
+      <td class="hl">13.50</td>
+      <td>13.53</td>
+      <td>28.5%</td>
+      <td>38</td>
+      <td>46.3%</td>
+      <td>8</td>
+      <td class="small">22.0 (11-05, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">7</td>
+      <td class="name-cell">Doug</td>
+      <td>8</td>
+      <td class="hl">13.50</td>
+      <td>13.66</td>
+      <td>27.4%</td>
+      <td>4</td>
+      <td>50.0%</td>
+      <td>2</td>
+      <td class="small">15.0 (10-28, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">8</td>
+      <td class="name-cell">Mike</td>
+      <td>11</td>
+      <td class="hl">13.00</td>
+      <td>12.50</td>
+      <td>25.1%</td>
+      <td>5</td>
+      <td>45.5%</td>
+      <td>0</td>
+      <td class="small">17.0 (09-01, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">9</td>
+      <td class="name-cell">Brian</td>
+      <td>13</td>
+      <td class="hl">13.00</td>
+      <td>12.29</td>
+      <td>23.9%</td>
+      <td>7</td>
+      <td>53.8%</td>
+      <td>2</td>
+      <td class="small">17.0 (01-08, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">10</td>
+      <td class="name-cell">Kyle</td>
+      <td>26</td>
+      <td class="hl">12.00</td>
+      <td>12.80</td>
+      <td>27.9%</td>
+      <td>10</td>
+      <td>38.5%</td>
+      <td>5</td>
+      <td class="small">19.0 (12-10, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">11</td>
+      <td class="name-cell">Nels</td>
+      <td>34</td>
+      <td class="hl">12.00</td>
+      <td>12.79</td>
+      <td>26.5%</td>
+      <td>15</td>
+      <td>44.1%</td>
+      <td>3</td>
+      <td class="small">22.0 (09-10, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">12</td>
+      <td class="name-cell">Chuck</td>
+      <td>17</td>
+      <td class="hl">12.00</td>
+      <td>12.15</td>
+      <td>25.5%</td>
+      <td>5</td>
+      <td>29.4%</td>
+      <td>0</td>
+      <td class="small">18.0 (03-25, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">13</td>
+      <td class="name-cell">Gary</td>
+      <td>43</td>
+      <td class="hl">12.00</td>
+      <td>12.34</td>
+      <td>25.2%</td>
+      <td>13</td>
+      <td>30.2%</td>
+      <td>5</td>
+      <td class="small">22.0 (07-27, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">14</td>
+      <td class="name-cell">Robert</td>
+      <td>56</td>
+      <td class="hl">12.00</td>
+      <td>11.63</td>
+      <td>23.8%</td>
+      <td>15</td>
+      <td>26.8%</td>
+      <td>2</td>
+      <td class="small">20.0 (11-09, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">15</td>
+      <td class="name-cell">Lee</td>
+      <td>17</td>
+      <td class="hl">11.00</td>
+      <td>11.37</td>
+      <td>23.9%</td>
+      <td>4</td>
+      <td>23.5%</td>
+      <td>1</td>
+      <td class="small">17.0 (02-18, 4p)</td>
+    </tr>
+<tr>
+      <td class="rank">16</td>
+      <td class="name-cell">Jeff</td>
+      <td>43</td>
+      <td class="hl">11.00</td>
+      <td>11.08</td>
+      <td>23.4%</td>
+      <td>12</td>
+      <td>27.9%</td>
+      <td>1</td>
+      <td class="small">18.8 (05-21, 3p)</td>
+    </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="ineligible">
+            <h3>Also in the 2026 book (limited rounds — glad you were out there)</h3>
+            <ul>
+              <li><span class="inelig-name">Bobby</span> <span class="inelig-meta">6 full 18-hole rounds. Best round: 16.0 norm4 (02-18, Bridge, 4p) <em>Limited 2026 rounds — always a boost when you&#x27;re in the group. Looking forward to seeing you out there more in 2027.</em></span></li>
+<li><span class="inelig-name">Larry</span> <span class="inelig-meta">6 full 18-hole rounds. Best round: 17.0 norm4 (11-23, Bridge, 4p) <em>Limited 2026 rounds — great to have you out there, and can&#x27;t wait to see more in 2027.</em></span></li>
+<li><span class="inelig-name">Mark</span> <span class="inelig-meta">6 full 18-hole rounds. Best round: 17.2 norm4 (12-16, Bridge, 3p) <em>Limited 2026 rounds — great to have you out there, and can&#x27;t wait to see more in 2027.</em></span></li>
+<li><span class="inelig-name">Dave</span> <span class="inelig-meta">5 full 18-hole rounds. Best round: 12.0 norm4 (11-30, Bridge, 4p) <em>Limited 2026 rounds — great to have you out there, and can&#x27;t wait to see more in 2027.</em></span></li>
+<li><span class="inelig-name">Tim</span> <span class="inelig-meta">5 full 18-hole rounds. Best round: 19.0 norm4 (11-23, Bridge, 4p) <em>Limited 2026 rounds — great to have you out there, and can&#x27;t wait to see more in 2027.</em></span></li>
+<li><span class="inelig-name">Greg</span> <span class="inelig-meta">4 full 18-hole rounds. Best round: 15.0 norm4 (04-19, Bridge, 4p) <em>Limited 2026 rounds — great to have you out there, and can&#x27;t wait to see more in 2027.</em></span></li>
+<li><span class="inelig-name">Al</span> <span class="inelig-meta">2 full 18-hole rounds. Best round: 19.0 norm4 (04-01, Bridge, 4p) <em>Limited 2026 rounds — always a boost when you&#x27;re in the group. Looking forward to seeing you out there more in 2027.</em></span></li>
+<li><span class="inelig-name">Ryan</span> <span class="inelig-meta">2 full 18-hole rounds. Best round: 12.8 norm4 (04-19, Bridge, 3p) <em>A short 2026 cameo — glad you made it out. Hope to see you more in 2027.</em></span></li>
+<li><span class="inelig-name">Jim</span> <span class="inelig-meta">1 full 18-hole round. Best round: 11.2 norm4 (12-03, Bridge, 3p) <em>A short 2026 cameo — glad you made it out. Hope to see you more in 2027.</em></span></li>
+<li><span class="inelig-name">Steve</span> <span class="inelig-meta">1 full 18-hole round. Best round: 17.0 norm4 (11-30, Bridge, 4p) <em>A short 2026 cameo — glad you made it out. Hope to see you more in 2027.</em></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div id="playerView" class="card"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="merry">Happy New Year from BBB — see you on the first tee in 2027.</div>
+    <div>Stats from BBB round records (2026), scored with the BBB backend scoring engine and canonical course pars. Full 18-hole rounds with 3 or 4 players only; 2-player rounds excluded. Points normalized to a 4-player round. Wins use BBB rules (top 1 in 3-player, top 2 in 4-player; tie rules per BBB stats). No contact info.</div>
+    <div style="margin-top:10px;"><a href="https://bbb-stats.pages.dev/dashboard/" target="_blank" rel="noopener" style="display:inline-block;background:#1f5c3a;color:#fff;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:700;">See more stats on BBB Stats →</a></div>
+  </footer>
+</div>
+
+<script>
+const PACK = {"season": {"year": 2026, "date_range": ["2026-01-08", "2026-12-31"], "total_round_records_deduped": 196, "total_full_18hole_rounds": 169, "partial_rounds_excluded": 27, "two_player_rounds_excluded": 1, "scoring_source": "BBB rounds API + round-report.js engine (canonical scoring)"}, "viewer_default": "Walt", "rules": {"full_18_hole_only": true, "group_size_filter": "3 or 4 players only (2-player rounds excluded)", "group_size_normalization": "pts_norm4 = pts_raw * (n_players / 4); share_pct = pts_raw / group_total_points * 100", "ranking_metric": "median_norm4 (typical round), with avg_norm4 and avg_share_pct shown", "awards_min_full_18hole_rounds": 8, "awards_fairness": "Performance awards use per-round rates/median/share (min 8 rounds) so high-volume players do not win by totals alone. Ironman is the only volume award. Record awards (big round/streak/big hole) are single-achievement records.", "guests": "Guest players excluded from this output by name (varying identities).", "no_pii": true}, "group_highlights": [{"award": "Big Round (normalized, 4-player equiv)", "winner": "Eric", "value": 26, "detail": "2026-01-08 Bridge (4-player group, raw 26)", "basis": "single full 18-hole round"}, {"award": "Hot Hand (median norm4, min 8 rounds)", "winner": "Bob", "value": 17, "detail": "avg 16.637, share 33.888%", "basis": "per-round median (size-normalized)"}, {"award": "Point Share Leader (avg %, min 8 rounds)", "winner": "Bob", "value": 33.888, "detail": "median share 32.407%", "basis": "avg share of group points"}, {"award": "Win Rate Leader (min 8 rounds)", "winner": "Walt", "value": "81.8%", "detail": "45 wins in 55 rounds, longest win streak 9", "basis": "wins/rounds"}, {"award": "Closest Machine (closest per round, min 8)", "winner": "Bob", "value": 5.5, "detail": "110 total in 20 rounds", "basis": "per-round rate"}, {"award": "Putt Wizard (putts per round, min 8)", "winner": "Lee", "value": 4.706, "detail": "80 total in 17 rounds", "basis": "per-round rate"}, {"award": "First-On Force (first-ons per round, min 8)", "winner": "Bob", "value": 5.5, "detail": "110 total in 20 rounds", "basis": "per-round rate"}, {"award": "Carry-In Collector (avg carry-in pts/round, min 8)", "winner": "Bob", "value": 5.05, "detail": "101 total carry-in points", "basis": "per-round avg"}, {"award": "Scoring Streak (most consecutive scoring holes)", "winner": "Bill", "value": 14, "detail": "consecutive holes scoring any point (season best)", "basis": "single streak record"}, {"award": "Greenie Run (most consecutive par-3 wins)", "winner": "Bill", "value": 5, "detail": "consecutive par-3 holes won (season best)", "basis": "single streak record"}, {"award": "Biggest Single Hole", "winner": "Tony", "value": "7 pts", "detail": "most points on one hole in a round (season best)", "basis": "single hole record"}, {"award": "3-Point Hole Master (3-pt holes per round, min 8)", "winner": "Doug", "value": 0.25, "detail": "2 total in 8 rounds", "basis": "per-round rate"}, {"award": "Ironman (most full 18-hole rounds)", "winner": "Bill", "value": 82, "detail": "volume award (not a per-round skill stat)", "basis": "total rounds"}], "group_standout_moments": [{"tag": "RAREST BIG HOLE", "title": "Three 7-point holes in 11,070 player-holes", "detail": "Tony did it twice at Bridge (hole 14 on 2026-03-18 and 2026-10-28) and Larry once (hole 17 on 2026-07-22). Each one stacked a 4-point carry-in on a 3-point sweep.", "basis": "single-hole records (3 of 11,070 player-holes)"}, {"tag": "BIGGEST FLIP", "title": "Marty turned 4 into 19 on the back nine", "detail": "On 2026-01-12 at Bridge, Marty scored 4 on the front and 19 on the back (+15) for 23 raw points — the biggest back-nine surge of 2026. Typical back-minus-front is about +0.4.", "basis": "single-round record"}, {"tag": "FRONT-NINE FADE", "title": "18 on the front, 7 on the back", "detail": "Tony led the front nine with 18 points on 2026-07-01 at Bridge, then added 7 on the back (25 raw). Doug had the same −11 swing on 2026-12-09 (12 front, 1 back).", "basis": "single-round records"}, {"tag": "FULL CARD", "title": "Scoring on 17 of 18 holes", "detail": "Bob carded points on 17 holes on 2026-02-18 at Bridge (26 raw), and Bill matched 17/18 on 2026-05-14 (21 raw). Bill also owns the longest scoring streak: 14 straight holes.", "basis": "single-round records"}, {"tag": "CARRY-IN JACKPOT", "title": "Tony collected 13 carry-in points", "detail": "On 2026-07-01 at Bridge, Tony turned 13 carry-in points into 25 raw points (18.75 norm4, 47.17% share) in a 3-player round — the most carry-in points in any 3- or 4-player round of 2026.", "basis": "single-round record (3-player round)"}, {"tag": "WINNING MARGIN", "title": "Tony won by 16 points", "detail": "Tony beat Nels 26 to 10 on 2026-03-18 at Bridge — the widest top-to-second gap of the season. The next widest was Bob by 12 over Robert on 2026-02-18.", "basis": "single-round record"}, {"tag": "MAXED 4-PLAYER POT", "title": "2 26-point 4-player rounds", "detail": "Eric on 2026-01-08 and Tony on 2026-03-18 each scored 26 points with the pot at its 54-point cap. Those are the highest 4-player-equivalent rounds of 2026.", "basis": "single-round records (4-player rounds)"}, {"tag": "STEADY BASELINE", "title": "The unusual rounds are about form, not the course", "detail": "Monthly median norm4 stays between 12.75 and 15, and course medians sit between 12 and 14.5. 114 of 169 rounds reached the 54-point pot cap.", "basis": "group baseline (all full 18-hole 3–4 player rounds)"}, {"tag": "CONSISTENCY", "title": "Steadiest: Doug (CV 7.4%)", "detail": "Over 8 full rounds, Doug (mean 13.66 norm4) keeps the tightest scoring range of the eligible group.", "basis": "min 8 full rounds · coefficient of variation of norm4"}], "scoring_baseline": {"full_18hole_rounds": 169, "player_rounds": 615, "named_player_rounds": 585, "player_holes": 11070, "per_hole_points": {"0": 4405, "1": 4873, "2": 1397, "3": 296, "4": 61, "5": 31, "6": 4, "7": 3}, "median_norm4": 13, "median_share_pct": 27.45, "median_holes_scored": 11, "canonical_pars_source": "backend COURSE_PARS + data/courses.csv (Mont_Bell)"}, "players": [{"name": "Bill", "rounds_18hole": 82, "eligible_for_awards": true, "total_points_raw": 1243, "total_points_norm4": 1109.5, "avg_raw": 15.159, "avg_norm4": 13.53, "median_norm4": 13.5, "avg_share_pct": 28.464, "median_share_pct": 27.889, "best_round_norm4": {"date": "2026-11-05", "course": "Bridge", "pts_raw": 22, "pts_norm4": 22, "n_players": 4, "share_pct": 40.74}, "best_round_raw": {"date": "2026-07-16", "course": "Bridge", "pts_raw": 25, "pts_norm4": 18.75, "n_players": 3, "share_pct": 46.3}, "standout_moments": ["A 6-point hole on 2026-05-21 at Bridge (hole 14) — one of only 4 6-point holes in the 2026 book.", "A +12 back-nine surge (4 front, 16 back) on 2026-07-02 at Bridge."], "round_points_norm4": [15, 9.75, 12, 14, 9, 20, 13.5, 15, 9, 13, 10, 15, 6, 11, 10, 17, 18, 14, 14, 13, 18, 12, 9, 19, 19, 18, 11, 14, 11.25, 15.75, 14.25, 18, 10.5, 12.75, 6, 14.25, 20, 14, 18.75, 18, 14, 7, 15, 12.75, 13, 16, 14, 16, 14.25, 14, 13, 17, 13, 13.5, 12.75, 11, 6, 11.25, 14.25, 18, 13, 15, 14, 8, 19, 13.5, 22, 12, 17, 12, 11, 12, 11, 16, 15, 17.25, 9.75, 7, 12, 12, 10, 13.5], "round_points_raw": [15, 13, 12, 14, 9, 20, 18, 20, 9, 13, 10, 15, 6, 11, 10, 17, 24, 14, 14, 13, 18, 16, 9, 19, 19, 18, 11, 14, 15, 21, 19, 24, 14, 17, 8, 19, 20, 14, 25, 24, 14, 7, 20, 17, 13, 16, 14, 16, 19, 14, 13, 17, 13, 18, 17, 11, 8, 15, 19, 18, 13, 20, 14, 8, 19, 18, 22, 12, 17, 12, 11, 16, 11, 16, 15, 23, 13, 7, 12, 16, 10, 18], "three_pt_holes": 8, "first_on": 318, "closest": 422, "putts": 339, "greenies": 58, "fo_points": 325, "gr_points": 98, "cl_points": 422, "p_points": 398, "holes_scored_total": 926, "carry_in_total": 317, "carry_in_avg": 3.866, "event_rate_per_round": {"first_on": 3.878, "closest": 5.146, "putts": 4.134, "greenies": 0.707, "three_pt_holes": 0.098, "fo_points": 3.963, "gr_points": 1.195, "cl_points": 5.146, "p_points": 4.854, "holes_scored": 11.293, "carry_in": 3.866}, "best_round_points": 25, "max_hole_score": 6, "max_holes_scored_in_round": 17, "max_3ptr_in_round": 2, "longest_scoring_streak": 14, "longest_fo_streak": 4, "longest_closest_streak": 8, "longest_putt_streak": 5, "longest_greenie_run": 5, "max_3point_hole_streak": 1, "wins": 38, "win_pct": 46.341, "longest_win_streak": 4, "longest_loss_streak": 6, "favorite_course": "Bridge", "top_partners": ["Robert", "Jeff", "Eric"]}, {"name": "Eric", "rounds_18hole": 57, "eligible_for_awards": true, "total_points_raw": 900, "total_points_norm4": 816.75, "avg_raw": 15.789, "avg_norm4": 14.329, "median_norm4": 14.25, "avg_share_pct": 29.624, "median_share_pct": 29.63, "best_round_norm4": {"date": "2026-01-08", "course": "Bridge", "pts_raw": 26, "pts_norm4": 26, "n_players": 4, "share_pct": 48.15}, "best_round_raw": {"date": "2026-01-08", "course": "Bridge", "pts_raw": 26, "pts_norm4": 26, "n_players": 4, "share_pct": 48.15}, "standout_moments": ["A 6-point hole on 2026-12-31 at Bridge (hole 9) — one of only 4 6-point holes in the 2026 book.", "13 straight scoring holes on 2026-10-30 at Old_Fort."], "round_points_norm4": [26, 15.75, 12, 15, 16, 12.75, 8, 13, 15, 9, 14, 9.75, 15, 12, 12, 16, 22, 18, 20, 19, 14.25, 15, 15.75, 5.25, 13.5, 19, 15, 15.75, 19, 17.25, 17, 15, 23, 12, 14, 9, 14, 14, 9, 14.25, 14.25, 18, 16.5, 11, 10, 5, 13.5, 15, 11.25, 18, 14, 9, 12, 12, 12, 18, 16], "round_points_raw": [26, 21, 12, 15, 16, 17, 8, 13, 15, 9, 14, 13, 15, 12, 12, 16, 22, 18, 20, 19, 19, 20, 21, 7, 18, 19, 15, 21, 19, 23, 17, 15, 23, 12, 14, 9, 14, 14, 9, 19, 19, 24, 22, 11, 10, 5, 18, 20, 15, 18, 14, 9, 16, 12, 12, 18, 16], "three_pt_holes": 8, "first_on": 201, "closest": 300, "putts": 268, "greenies": 41, "fo_points": 207, "gr_points": 84, "cl_points": 300, "p_points": 309, "holes_scored_total": 652, "carry_in_total": 248, "carry_in_avg": 4.351, "event_rate_per_round": {"first_on": 3.526, "closest": 5.263, "putts": 4.702, "greenies": 0.719, "three_pt_holes": 0.14, "fo_points": 3.632, "gr_points": 1.474, "cl_points": 5.263, "p_points": 5.421, "holes_scored": 11.439, "carry_in": 4.351}, "best_round_points": 26, "max_hole_score": 6, "max_holes_scored_in_round": 16, "max_3ptr_in_round": 2, "longest_scoring_streak": 13, "longest_fo_streak": 4, "longest_closest_streak": 7, "longest_putt_streak": 5, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 36, "win_pct": 63.158, "longest_win_streak": 10, "longest_loss_streak": 4, "favorite_course": "Bridge", "top_partners": ["Bill", "Robert", "Walt"]}, {"name": "Robert", "rounds_18hole": 56, "eligible_for_awards": true, "total_points_raw": 708, "total_points_norm4": 651.25, "avg_raw": 12.643, "avg_norm4": 11.629, "median_norm4": 12, "avg_share_pct": 23.804, "median_share_pct": 23.802, "best_round_norm4": {"date": "2026-11-09", "course": "Bridge", "pts_raw": 20, "pts_norm4": 20, "n_players": 4, "share_pct": 37.04}, "best_round_raw": {"date": "2026-09-25", "course": "Old_Fort", "pts_raw": 24, "pts_norm4": 18, "n_players": 3, "share_pct": 45.28}, "standout_moments": ["A 6-point hole on 2026-02-18 at Bridge (hole 7) — one of only 4 6-point holes in the 2026 book.", "A +10 back-nine surge (7 front, 17 back) on 2026-09-25 at Old_Fort."], "round_points_norm4": [12.75, 10.5, 12, 12, 12, 13, 12, 10, 13, 14, 16, 11, 11, 9.75, 9, 8, 15, 12, 13, 7, 14, 15, 12, 10, 1, 9.75, 14.25, 15, 12.75, 7.5, 9, 7, 12, 1, 12, 10.5, 14, 18, 7, 12, 9, 13, 12, 9, 10.5, 13, 20, 12, 11.25, 12, 13, 15, 15, 12, 12.75, 15], "round_points_raw": [17, 14, 12, 12, 12, 13, 12, 10, 13, 14, 16, 11, 11, 13, 9, 8, 15, 12, 13, 7, 14, 15, 12, 10, 1, 13, 19, 20, 17, 10, 9, 7, 12, 1, 12, 14, 14, 24, 7, 12, 9, 13, 12, 9, 14, 13, 20, 12, 15, 12, 13, 15, 20, 12, 17, 15], "three_pt_holes": 2, "first_on": 143, "closest": 259, "putts": 238, "greenies": 13, "fo_points": 145, "gr_points": 21, "cl_points": 260, "p_points": 282, "holes_scored_total": 536, "carry_in_total": 172, "carry_in_avg": 3.071, "event_rate_per_round": {"first_on": 2.554, "closest": 4.625, "putts": 4.25, "greenies": 0.232, "three_pt_holes": 0.036, "fo_points": 2.589, "gr_points": 0.375, "cl_points": 4.643, "p_points": 5.036, "holes_scored": 9.571, "carry_in": 3.071}, "best_round_points": 24, "max_hole_score": 6, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 1, "longest_scoring_streak": 10, "longest_fo_streak": 2, "longest_closest_streak": 4, "longest_putt_streak": 5, "longest_greenie_run": 2, "max_3point_hole_streak": 1, "wins": 15, "win_pct": 26.786, "longest_win_streak": 3, "longest_loss_streak": 12, "favorite_course": "Bridge", "top_partners": ["Bill", "Eric", "Walt"]}, {"name": "Walt", "rounds_18hole": 55, "eligible_for_awards": true, "total_points_raw": 942, "total_points_norm4": 861.5, "avg_raw": 17.127, "avg_norm4": 15.664, "median_norm4": 16, "avg_share_pct": 32.256, "median_share_pct": 31.481, "best_round_norm4": {"date": "2026-05-27", "course": "Horton", "pts_raw": 23, "pts_norm4": 23, "n_players": 4, "share_pct": 46}, "best_round_raw": {"date": "2026-11-11", "course": "Bridge", "pts_raw": 25, "pts_norm4": 18.75, "n_players": 3, "share_pct": 46.3}, "standout_moments": ["A +10 back-nine surge (3 front, 13 back) on 2026-03-02 at Bridge.", "13 straight scoring holes on 2026-05-27 at Horton."], "round_points_norm4": [18, 16, 16, 18, 15.75, 14, 22, 16, 19, 9, 16, 16, 17, 10, 14.25, 7, 15, 14, 17, 18, 18, 23, 14.25, 14.25, 20, 17.25, 18, 18, 14, 11, 15, 16.5, 10, 18, 16.5, 15, 14, 14, 17, 13, 15, 12.75, 18, 19, 17, 18.75, 16, 8, 15, 15, 17.25, 16, 14.25, 16, 18.75], "round_points_raw": [18, 16, 16, 18, 21, 14, 22, 16, 19, 9, 16, 16, 17, 10, 19, 7, 15, 14, 17, 18, 24, 23, 19, 19, 20, 23, 24, 18, 14, 11, 20, 22, 10, 18, 22, 15, 14, 14, 17, 13, 15, 17, 18, 19, 17, 25, 16, 8, 15, 15, 23, 16, 19, 16, 25], "three_pt_holes": 5, "first_on": 278, "closest": 284, "putts": 230, "greenies": 55, "fo_points": 285, "gr_points": 93, "cl_points": 285, "p_points": 278, "holes_scored_total": 680, "carry_in_total": 261, "carry_in_avg": 4.745, "event_rate_per_round": {"first_on": 5.055, "closest": 5.164, "putts": 4.182, "greenies": 1, "three_pt_holes": 0.091, "fo_points": 5.182, "gr_points": 1.691, "cl_points": 5.182, "p_points": 5.055, "holes_scored": 12.364, "carry_in": 4.745}, "best_round_points": 25, "max_hole_score": 5, "max_holes_scored_in_round": 16, "max_3ptr_in_round": 2, "longest_scoring_streak": 13, "longest_fo_streak": 5, "longest_closest_streak": 6, "longest_putt_streak": 6, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 45, "win_pct": 81.818, "longest_win_streak": 9, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Nels", "Bill", "Robert"]}, {"name": "Tony", "rounds_18hole": 48, "eligible_for_awards": true, "total_points_raw": 789, "total_points_norm4": 720, "avg_raw": 16.438, "avg_norm4": 15, "median_norm4": 15, "avg_share_pct": 30.825, "median_share_pct": 31.481, "best_round_norm4": {"date": "2026-03-18", "course": "Bridge", "pts_raw": 26, "pts_norm4": 26, "n_players": 4, "share_pct": 48.15}, "best_round_raw": {"date": "2026-03-18", "course": "Bridge", "pts_raw": 26, "pts_norm4": 26, "n_players": 4, "share_pct": 48.15}, "standout_moments": ["A 7-point hole on 2026-03-18 at Bridge (hole 14) — one of only 3 7-point holes in the 2026 book.", "A +12 back-nine surge (7 front, 19 back) on 2026-03-18 at Bridge."], "round_points_norm4": [16, 15, 10.5, 12.75, 5, 26, 17, 13, 16, 19, 18, 11, 8, 18, 20, 13.5, 14, 13, 12, 13, 13, 17, 15, 6, 18, 18.75, 9, 12.75, 18.75, 17, 19, 15, 10, 21, 16, 9, 19, 13, 12, 14, 18, 17, 18, 12.75, 17.25, 21, 17, 15], "round_points_raw": [16, 20, 14, 17, 5, 26, 17, 13, 16, 19, 18, 11, 8, 24, 20, 18, 14, 13, 12, 13, 13, 17, 20, 6, 24, 25, 9, 17, 25, 17, 19, 20, 10, 21, 16, 12, 19, 13, 12, 14, 18, 17, 18, 17, 23, 21, 17, 15], "three_pt_holes": 7, "first_on": 182, "closest": 243, "putts": 221, "greenies": 49, "fo_points": 189, "gr_points": 92, "cl_points": 245, "p_points": 262, "holes_scored_total": 555, "carry_in_total": 233, "carry_in_avg": 4.854, "event_rate_per_round": {"first_on": 3.792, "closest": 5.063, "putts": 4.604, "greenies": 1.021, "three_pt_holes": 0.146, "fo_points": 3.938, "gr_points": 1.917, "cl_points": 5.104, "p_points": 5.458, "holes_scored": 11.563, "carry_in": 4.854}, "best_round_points": 26, "max_hole_score": 7, "max_holes_scored_in_round": 16, "max_3ptr_in_round": 2, "longest_scoring_streak": 11, "longest_fo_streak": 3, "longest_closest_streak": 6, "longest_putt_streak": 5, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 31, "win_pct": 64.583, "longest_win_streak": 6, "longest_loss_streak": 4, "favorite_course": "Bridge", "top_partners": ["Bill", "Robert", "Walt"]}, {"name": "Gary", "rounds_18hole": 43, "eligible_for_awards": true, "total_points_raw": 581, "total_points_norm4": 530.75, "avg_raw": 13.512, "avg_norm4": 12.343, "median_norm4": 12, "avg_share_pct": 25.206, "median_share_pct": 24.074, "best_round_norm4": {"date": "2026-07-27", "course": "Bridge", "pts_raw": 22, "pts_norm4": 22, "n_players": 4, "share_pct": 40.74}, "best_round_raw": {"date": "2026-07-27", "course": "Bridge", "pts_raw": 22, "pts_norm4": 22, "n_players": 4, "share_pct": 40.74}, "standout_moments": ["A +10 back-nine surge (6 front, 16 back) on 2026-07-27 at Bridge.", "A 5-point hole on 2026-04-20 at Bridge (hole 12) — 4 carry-in points across that round."], "round_points_norm4": [11, 13, 12, 10, 18, 12, 10, 13, 10, 12.75, 11, 12, 12.75, 12, 15, 17, 13.5, 3.75, 10, 15, 14.25, 6.75, 3, 12, 8, 13.5, 3.75, 12, 22, 12, 7, 17, 9, 21, 10.5, 21, 14, 10, 10.5, 13, 14.25, 22, 10.5], "round_points_raw": [11, 13, 12, 10, 18, 12, 10, 13, 10, 17, 11, 12, 17, 12, 15, 17, 18, 5, 10, 15, 19, 9, 3, 16, 8, 18, 5, 16, 22, 12, 7, 17, 9, 21, 14, 21, 14, 10, 14, 13, 19, 22, 14], "three_pt_holes": 5, "first_on": 121, "closest": 200, "putts": 168, "greenies": 29, "fo_points": 125, "gr_points": 56, "cl_points": 200, "p_points": 200, "holes_scored_total": 426, "carry_in_total": 155, "carry_in_avg": 3.605, "event_rate_per_round": {"first_on": 2.814, "closest": 4.651, "putts": 3.907, "greenies": 0.674, "three_pt_holes": 0.116, "fo_points": 2.907, "gr_points": 1.302, "cl_points": 4.651, "p_points": 4.651, "holes_scored": 9.907, "carry_in": 3.605}, "best_round_points": 22, "max_hole_score": 5, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 1, "longest_scoring_streak": 9, "longest_fo_streak": 3, "longest_closest_streak": 3, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 1, "wins": 13, "win_pct": 30.233, "longest_win_streak": 3, "longest_loss_streak": 8, "favorite_course": "Bridge", "top_partners": ["Bill", "Tony", "Eric"]}, {"name": "Jeff", "rounds_18hole": 43, "eligible_for_awards": true, "total_points_raw": 534, "total_points_norm4": 476.25, "avg_raw": 12.419, "avg_norm4": 11.076, "median_norm4": 11, "avg_share_pct": 23.38, "median_share_pct": 23.077, "best_round_norm4": {"date": "2026-05-21", "course": "Bridge", "pts_raw": 25, "pts_norm4": 18.75, "n_players": 3, "share_pct": 46.3}, "best_round_raw": {"date": "2026-05-21", "course": "Bridge", "pts_raw": 25, "pts_norm4": 18.75, "n_players": 3, "share_pct": 46.3}, "standout_moments": ["11 straight scoring holes on 2026-11-12 at Bridge.", "Your 18.75 norm4 day on 2026-05-21 was 2.4 standard deviations above your own 2026 average (11.08)."], "round_points_norm4": [14, 9, 14, 11, 6, 7, 11, 10, 15, 10, 10, 11.25, 11.25, 18.75, 7, 15.75, 10.5, 15, 10, 12, 9, 10.5, 7, 14, 9, 16, 8, 11.25, 6, 7, 12, 8, 17, 10, 9, 11, 15, 11.25, 12.75, 12, 8, 17, 7], "round_points_raw": [14, 9, 14, 11, 6, 7, 11, 10, 20, 10, 10, 15, 15, 25, 7, 21, 14, 20, 10, 12, 12, 14, 7, 14, 9, 16, 8, 15, 6, 7, 16, 8, 17, 10, 12, 11, 15, 15, 17, 12, 8, 17, 7], "three_pt_holes": 1, "first_on": 139, "closest": 176, "putts": 156, "greenies": 21, "fo_points": 140, "gr_points": 33, "cl_points": 176, "p_points": 185, "holes_scored_total": 404, "carry_in_total": 130, "carry_in_avg": 3.023, "event_rate_per_round": {"first_on": 3.233, "closest": 4.093, "putts": 3.628, "greenies": 0.488, "three_pt_holes": 0.023, "fo_points": 3.256, "gr_points": 0.767, "cl_points": 4.093, "p_points": 4.302, "holes_scored": 9.395, "carry_in": 3.023}, "best_round_points": 25, "max_hole_score": 5, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 1, "longest_scoring_streak": 11, "longest_fo_streak": 3, "longest_closest_streak": 5, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 1, "wins": 12, "win_pct": 27.907, "longest_win_streak": 1, "longest_loss_streak": 6, "favorite_course": "Bridge", "top_partners": ["Bill", "Eric", "Robert"]}, {"name": "Nels", "rounds_18hole": 34, "eligible_for_awards": true, "total_points_raw": 478, "total_points_norm4": 434.75, "avg_raw": 14.059, "avg_norm4": 12.787, "median_norm4": 12, "avg_share_pct": 26.513, "median_share_pct": 25.708, "best_round_norm4": {"date": "2026-09-10", "course": "Bridge", "pts_raw": 22, "pts_norm4": 22, "n_players": 4, "share_pct": 40.74}, "best_round_raw": {"date": "2026-09-10", "course": "Bridge", "pts_raw": 22, "pts_norm4": 22, "n_players": 4, "share_pct": 40.74}, "standout_moments": ["11 straight scoring holes on 2026-03-02 at Bridge.", "Your 22.00 norm4 day on 2026-09-10 was 2.6 standard deviations above your own 2026 average (12.82)."], "round_points_norm4": [14, 15, 13, 10, 12, 16, 12, 11.25, 12, 7, 11, 9, 11.25, 20, 10, 14.25, 12, 15, 9.75, 11, 22, 9.75, 13, 15, 18, 12, 16, 9, 15, 16, 9, 5.25, 15, 14.25], "round_points_raw": [14, 20, 13, 10, 12, 16, 12, 15, 12, 7, 11, 9, 15, 20, 10, 19, 12, 20, 13, 11, 22, 13, 13, 15, 18, 12, 16, 12, 20, 16, 9, 7, 15, 19], "three_pt_holes": 3, "first_on": 110, "closest": 186, "putts": 135, "greenies": 13, "fo_points": 112, "gr_points": 20, "cl_points": 186, "p_points": 161, "holes_scored_total": 363, "carry_in_total": 116, "carry_in_avg": 3.412, "event_rate_per_round": {"first_on": 3.235, "closest": 5.471, "putts": 3.971, "greenies": 0.382, "three_pt_holes": 0.088, "fo_points": 3.294, "gr_points": 0.588, "cl_points": 5.471, "p_points": 4.735, "holes_scored": 10.676, "carry_in": 3.412}, "best_round_points": 22, "max_hole_score": 5, "max_holes_scored_in_round": 16, "max_3ptr_in_round": 1, "longest_scoring_streak": 11, "longest_fo_streak": 3, "longest_closest_streak": 4, "longest_putt_streak": 4, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 15, "win_pct": 44.118, "longest_win_streak": 3, "longest_loss_streak": 4, "favorite_course": "Bridge", "top_partners": ["Walt", "Eric", "Robert"]}, {"name": "Kyle", "rounds_18hole": 26, "eligible_for_awards": true, "total_points_raw": 385, "total_points_norm4": 332.75, "avg_raw": 14.808, "avg_norm4": 12.798, "median_norm4": 12, "avg_share_pct": 27.862, "median_share_pct": 26.462, "best_round_norm4": {"date": "2026-12-10", "course": "Bridge", "pts_raw": 19, "pts_norm4": 19, "n_players": 4, "share_pct": 36.54}, "best_round_raw": {"date": "2026-11-19", "course": "Bridge", "pts_raw": 23, "pts_norm4": 17.25, "n_players": 3, "share_pct": 42.59}, "standout_moments": ["4 straight greenies on 2026-11-16 at Bridge."], "round_points_norm4": [9.75, 8.25, 10.5, 6, 12, 11, 15.75, 15.75, 17, 8, 11.25, 13, 12.75, 12, 11, 12, 17.25, 9, 15, 10.5, 17.25, 19, 15.75, 12, 14, 17], "round_points_raw": [13, 11, 14, 6, 12, 11, 21, 21, 17, 8, 15, 13, 17, 12, 11, 16, 23, 9, 15, 14, 23, 19, 21, 12, 14, 17], "three_pt_holes": 5, "first_on": 99, "closest": 127, "putts": 109, "greenies": 18, "fo_points": 101, "gr_points": 29, "cl_points": 127, "p_points": 128, "holes_scored_total": 287, "carry_in_total": 98, "carry_in_avg": 3.769, "event_rate_per_round": {"first_on": 3.808, "closest": 4.885, "putts": 4.192, "greenies": 0.692, "three_pt_holes": 0.192, "fo_points": 3.885, "gr_points": 1.115, "cl_points": 4.885, "p_points": 4.923, "holes_scored": 11.038, "carry_in": 3.769}, "best_round_points": 23, "max_hole_score": 4, "max_holes_scored_in_round": 16, "max_3ptr_in_round": 1, "longest_scoring_streak": 8, "longest_fo_streak": 3, "longest_closest_streak": 6, "longest_putt_streak": 4, "longest_greenie_run": 4, "max_3point_hole_streak": 1, "wins": 10, "win_pct": 38.462, "longest_win_streak": 3, "longest_loss_streak": 6, "favorite_course": "Bridge", "top_partners": ["Bill", "Eric", "Gary"]}, {"name": "Bob", "rounds_18hole": 20, "eligible_for_awards": true, "total_points_raw": 362, "total_points_norm4": 332.75, "avg_raw": 18.1, "avg_norm4": 16.637, "median_norm4": 17, "avg_share_pct": 33.888, "median_share_pct": 32.407, "best_round_norm4": {"date": "2026-05-27", "course": "Horton", "pts_raw": 24, "pts_norm4": 24, "n_players": 4, "share_pct": 45.28}, "best_round_raw": {"date": "2026-02-18", "course": "Bridge", "pts_raw": 26, "pts_norm4": 19.5, "n_players": 3, "share_pct": 49.06}, "standout_moments": ["Scored on 17/18 holes on 2026-02-18 at Bridge.", "13 straight scoring holes on 2026-02-18 at Bridge."], "round_points_norm4": [19.5, 16, 18, 18, 18, 21, 17, 17, 24, 12, 11.25, 12, 20, 10.5, 20, 14, 20, 11, 17, 16.5], "round_points_raw": [26, 16, 18, 18, 24, 21, 17, 17, 24, 16, 15, 12, 20, 14, 20, 14, 20, 11, 17, 22], "three_pt_holes": 4, "first_on": 110, "closest": 110, "putts": 75, "greenies": 32, "fo_points": 111, "gr_points": 50, "cl_points": 110, "p_points": 91, "holes_scored_total": 261, "carry_in_total": 101, "carry_in_avg": 5.05, "event_rate_per_round": {"first_on": 5.5, "closest": 5.5, "putts": 3.75, "greenies": 1.6, "three_pt_holes": 0.2, "fo_points": 5.55, "gr_points": 2.5, "cl_points": 5.5, "p_points": 4.55, "holes_scored": 13.05, "carry_in": 5.05}, "best_round_points": 26, "max_hole_score": 4, "max_holes_scored_in_round": 17, "max_3ptr_in_round": 2, "longest_scoring_streak": 13, "longest_fo_streak": 4, "longest_closest_streak": 5, "longest_putt_streak": 3, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 15, "win_pct": 75, "longest_win_streak": 9, "longest_loss_streak": 3, "favorite_course": "Bridge", "top_partners": ["Bill", "Robert", "Gary"]}, {"name": "Chuck", "rounds_18hole": 17, "eligible_for_awards": true, "total_points_raw": 228, "total_points_norm4": 206.5, "avg_raw": 13.412, "avg_norm4": 12.147, "median_norm4": 12, "avg_share_pct": 25.5, "median_share_pct": 24.074, "best_round_norm4": {"date": "2026-03-25", "course": "Bridge", "pts_raw": 18, "pts_norm4": 18, "n_players": 4, "share_pct": 33.96}, "best_round_raw": {"date": "2026-09-25", "course": "Old_Fort", "pts_raw": 21, "pts_norm4": 15.75, "n_players": 3, "share_pct": 39.62}, "standout_moments": ["Your 18.00 norm4 day on 2026-03-25 was 2.4 standard deviations above your own 2026 average (12.15)."], "round_points_norm4": [13, 11, 18, 12.75, 14, 12, 14, 9, 11, 11.25, 12, 12.75, 10, 15.75, 12, 11, 7], "round_points_raw": [13, 11, 18, 17, 14, 12, 14, 9, 11, 15, 12, 17, 10, 21, 16, 11, 7], "three_pt_holes": 0, "first_on": 49, "closest": 83, "putts": 63, "greenies": 6, "fo_points": 53, "gr_points": 11, "cl_points": 83, "p_points": 81, "holes_scored_total": 168, "carry_in_total": 60, "carry_in_avg": 3.529, "event_rate_per_round": {"first_on": 2.882, "closest": 4.882, "putts": 3.706, "greenies": 0.353, "three_pt_holes": 0, "fo_points": 3.118, "gr_points": 0.647, "cl_points": 4.882, "p_points": 4.765, "holes_scored": 9.882, "carry_in": 3.529}, "best_round_points": 21, "max_hole_score": 4, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 0, "longest_scoring_streak": 8, "longest_fo_streak": 2, "longest_closest_streak": 3, "longest_putt_streak": 4, "longest_greenie_run": 3, "max_3point_hole_streak": 0, "wins": 5, "win_pct": 29.412, "longest_win_streak": 1, "longest_loss_streak": 6, "favorite_course": "Bridge", "top_partners": ["Bill", "Walt", "Robert"]}, {"name": "Lee", "rounds_18hole": 17, "eligible_for_awards": true, "total_points_raw": 217, "total_points_norm4": 193.25, "avg_raw": 12.765, "avg_norm4": 11.368, "median_norm4": 11, "avg_share_pct": 23.884, "median_share_pct": 24.074, "best_round_norm4": {"date": "2026-02-18", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "best_round_raw": {"date": "2026-09-16", "course": "Horton", "pts_raw": 19, "pts_norm4": 14.25, "n_players": 3, "share_pct": 35.19}, "standout_moments": ["Your highest share of a round was 31.5% (17 raw pts on 2026-02-18 at Bridge)."], "round_points_norm4": [8.25, 17, 10, 13, 13, 10.5, 14, 13.5, 10, 14.25, 9, 8, 12.75, 9, 12, 11, 8], "round_points_raw": [11, 17, 10, 13, 13, 14, 14, 18, 10, 19, 9, 8, 17, 9, 16, 11, 8], "three_pt_holes": 1, "first_on": 39, "closest": 82, "putts": 80, "greenies": 3, "fo_points": 39, "gr_points": 5, "cl_points": 83, "p_points": 90, "holes_scored_total": 168, "carry_in_total": 49, "carry_in_avg": 2.882, "event_rate_per_round": {"first_on": 2.294, "closest": 4.824, "putts": 4.706, "greenies": 0.176, "three_pt_holes": 0.059, "fo_points": 2.294, "gr_points": 0.294, "cl_points": 4.882, "p_points": 5.294, "holes_scored": 9.882, "carry_in": 2.882}, "best_round_points": 19, "max_hole_score": 4, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 1, "longest_scoring_streak": 9, "longest_fo_streak": 2, "longest_closest_streak": 5, "longest_putt_streak": 3, "longest_greenie_run": 1, "max_3point_hole_streak": 1, "wins": 4, "win_pct": 23.529, "longest_win_streak": 2, "longest_loss_streak": 10, "favorite_course": "Bridge", "top_partners": ["Bill", "Tony", "Walt"]}, {"name": "Marty", "rounds_18hole": 17, "eligible_for_awards": true, "total_points_raw": 266, "total_points_norm4": 239.25, "avg_raw": 15.647, "avg_norm4": 14.074, "median_norm4": 15, "avg_share_pct": 29.099, "median_share_pct": 29.63, "best_round_norm4": {"date": "2026-04-22", "course": "Bridge", "pts_raw": 19, "pts_norm4": 19, "n_players": 4, "share_pct": 35.19}, "best_round_raw": {"date": "2026-01-12", "course": "Bridge", "pts_raw": 23, "pts_norm4": 17.25, "n_players": 3, "share_pct": 42.59}, "standout_moments": ["A +15 back-nine surge (4 front, 19 back) on 2026-01-12 at Bridge.", "Collected 11 carry-in points on 2026-10-06 at Bridge."], "round_points_norm4": [10, 17.25, 17, 15, 16, 11, 19, 8, 14, 15, 8, 12, 18, 11, 15.75, 15, 17.25], "round_points_raw": [10, 23, 17, 15, 16, 11, 19, 8, 14, 20, 8, 12, 18, 11, 21, 20, 23], "three_pt_holes": 4, "first_on": 65, "closest": 85, "putts": 67, "greenies": 17, "fo_points": 68, "gr_points": 29, "cl_points": 85, "p_points": 84, "holes_scored_total": 184, "carry_in_total": 82, "carry_in_avg": 4.824, "event_rate_per_round": {"first_on": 3.824, "closest": 5, "putts": 3.941, "greenies": 1, "three_pt_holes": 0.235, "fo_points": 4, "gr_points": 1.706, "cl_points": 5, "p_points": 4.941, "holes_scored": 10.824, "carry_in": 4.824}, "best_round_points": 23, "max_hole_score": 5, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 1, "longest_scoring_streak": 9, "longest_fo_streak": 4, "longest_closest_streak": 4, "longest_putt_streak": 3, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 11, "win_pct": 64.706, "longest_win_streak": 4, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Robert", "Bill", "Tony"]}, {"name": "Brian", "rounds_18hole": 13, "eligible_for_awards": true, "total_points_raw": 166, "total_points_norm4": 159.75, "avg_raw": 12.769, "avg_norm4": 12.288, "median_norm4": 13, "avg_share_pct": 23.895, "median_share_pct": 24.528, "best_round_norm4": {"date": "2026-01-08", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "best_round_raw": {"date": "2026-01-08", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "standout_moments": ["Two 3-point holes in one round on 2026-01-08 at Bridge (only 10 such rounds in 2026)."], "round_points_norm4": [17, 8, 12, 11, 7.5, 17, 11.25, 13, 14, 13, 8, 14, 14], "round_points_raw": [17, 8, 12, 11, 10, 17, 15, 13, 14, 13, 8, 14, 14], "three_pt_holes": 2, "first_on": 49, "closest": 63, "putts": 42, "greenies": 6, "fo_points": 49, "gr_points": 11, "cl_points": 63, "p_points": 43, "holes_scored_total": 138, "carry_in_total": 28, "carry_in_avg": 2.154, "event_rate_per_round": {"first_on": 3.769, "closest": 4.846, "putts": 3.231, "greenies": 0.462, "three_pt_holes": 0.154, "fo_points": 3.769, "gr_points": 0.846, "cl_points": 4.846, "p_points": 3.308, "holes_scored": 10.615, "carry_in": 2.154}, "best_round_points": 17, "max_hole_score": 3, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 2, "longest_scoring_streak": 8, "longest_fo_streak": 3, "longest_closest_streak": 3, "longest_putt_streak": 2, "longest_greenie_run": 1, "max_3point_hole_streak": 1, "wins": 7, "win_pct": 53.846, "longest_win_streak": 3, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Nels", "Tony", "Walt"]}, {"name": "Mike", "rounds_18hole": 11, "eligible_for_awards": true, "total_points_raw": 147, "total_points_norm4": 137.5, "avg_raw": 13.364, "avg_norm4": 12.5, "median_norm4": 13, "avg_share_pct": 25.114, "median_share_pct": 24.074, "best_round_norm4": {"date": "2026-09-01", "course": "Horton", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "best_round_raw": {"date": "2026-11-19", "course": "Bridge", "pts_raw": 20, "pts_norm4": 15, "n_players": 3, "share_pct": 39.22}, "standout_moments": ["A 5-point hole on 2026-09-01 at Horton (hole 7) — 6 carry-in points across that round."], "round_points_norm4": [12, 13, 17, 12, 17, 13.5, 11, 5, 9, 15, 13], "round_points_raw": [12, 13, 17, 12, 17, 18, 11, 5, 9, 20, 13], "three_pt_holes": 0, "first_on": 39, "closest": 57, "putts": 41, "greenies": 2, "fo_points": 39, "gr_points": 2, "cl_points": 57, "p_points": 49, "holes_scored_total": 117, "carry_in_total": 30, "carry_in_avg": 2.727, "event_rate_per_round": {"first_on": 3.545, "closest": 5.182, "putts": 3.727, "greenies": 0.182, "three_pt_holes": 0, "fo_points": 3.545, "gr_points": 0.182, "cl_points": 5.182, "p_points": 4.455, "holes_scored": 10.636, "carry_in": 2.727}, "best_round_points": 20, "max_hole_score": 5, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 0, "longest_scoring_streak": 8, "longest_fo_streak": 3, "longest_closest_streak": 5, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 0, "wins": 5, "win_pct": 45.455, "longest_win_streak": 2, "longest_loss_streak": 4, "favorite_course": "Bridge", "top_partners": ["Bill", "Robert", "Walt"]}, {"name": "Doug", "rounds_18hole": 8, "eligible_for_awards": true, "total_points_raw": 118, "total_points_norm4": 109.25, "avg_raw": 14.75, "avg_norm4": 13.656, "median_norm4": 13.5, "avg_share_pct": 27.38, "median_share_pct": 26.852, "best_round_norm4": {"date": "2026-10-28", "course": "Bridge", "pts_raw": 15, "pts_norm4": 15, "n_players": 4, "share_pct": 28.3}, "best_round_raw": {"date": "2026-11-18", "course": "Bridge", "pts_raw": 19, "pts_norm4": 14.25, "n_players": 3, "share_pct": 35.19}, "standout_moments": ["7 straight Closest wins on 2026-11-18 at Bridge.", "Steadiest scorer of the group: CV 7.4% across 8 rounds."], "round_points_norm4": [13, 15, 13, 14.25, 15, 13, 12, 14], "round_points_raw": [13, 15, 13, 19, 15, 13, 16, 14], "three_pt_holes": 2, "first_on": 31, "closest": 42, "putts": 34, "greenies": 6, "fo_points": 31, "gr_points": 8, "cl_points": 42, "p_points": 37, "holes_scored_total": 90, "carry_in_total": 28, "carry_in_avg": 3.5, "event_rate_per_round": {"first_on": 3.875, "closest": 5.25, "putts": 4.25, "greenies": 0.75, "three_pt_holes": 0.25, "fo_points": 3.875, "gr_points": 1, "cl_points": 5.25, "p_points": 4.625, "holes_scored": 11.25, "carry_in": 3.5}, "best_round_points": 19, "max_hole_score": 3, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 2, "longest_scoring_streak": 9, "longest_fo_streak": 2, "longest_closest_streak": 7, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 1, "wins": 4, "win_pct": 50, "longest_win_streak": 2, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Eric", "Bill", "Brian"]}, {"name": "Bobby", "rounds_18hole": 6, "eligible_for_awards": false, "total_points_raw": 87, "total_points_norm4": 79, "avg_raw": 14.5, "avg_norm4": 13.167, "median_norm4": 13.5, "avg_share_pct": 27.463, "median_share_pct": 25.963, "best_round_norm4": {"date": "2026-02-18", "course": "Bridge", "pts_raw": 16, "pts_norm4": 16, "n_players": 4, "share_pct": 31.37}, "best_round_raw": {"date": "2026-05-11", "course": "Horton", "pts_raw": 19, "pts_norm4": 14.25, "n_players": 3, "share_pct": 35.19}, "standout_moments": [], "round_points_norm4": [16, 14, 12, 14.25, 13, 9.75], "round_points_raw": [16, 14, 12, 19, 13, 13], "three_pt_holes": 1, "first_on": 14, "closest": 32, "putts": 28, "greenies": 4, "fo_points": 15, "gr_points": 5, "cl_points": 32, "p_points": 35, "holes_scored_total": 62, "carry_in_total": 25, "carry_in_avg": 4.167, "event_rate_per_round": {"first_on": 2.333, "closest": 5.333, "putts": 4.667, "greenies": 0.667, "three_pt_holes": 0.167, "fo_points": 2.5, "gr_points": 0.833, "cl_points": 5.333, "p_points": 5.833, "holes_scored": 10.333, "carry_in": 4.167}, "best_round_points": 19, "max_hole_score": 3, "max_holes_scored_in_round": 13, "max_3ptr_in_round": 1, "longest_scoring_streak": 6, "longest_fo_streak": 2, "longest_closest_streak": 3, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 1, "wins": 2, "win_pct": 33.333, "longest_win_streak": 2, "longest_loss_streak": 4, "favorite_course": "Bridge", "top_partners": ["Bill", "Gary", "Bob"]}, {"name": "Larry", "rounds_18hole": 6, "eligible_for_awards": false, "total_points_raw": 95, "total_points_norm4": 89.5, "avg_raw": 15.833, "avg_norm4": 14.917, "median_norm4": 15.5, "avg_share_pct": 29.582, "median_share_pct": 28.704, "best_round_norm4": {"date": "2026-11-23", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "best_round_raw": {"date": "2026-07-22", "course": "Bridge", "pts_raw": 22, "pts_norm4": 16.5, "n_players": 3, "share_pct": 42.31}, "standout_moments": [], "round_points_norm4": [16.5, 15, 16, 11, 14, 17], "round_points_raw": [22, 15, 16, 11, 14, 17], "three_pt_holes": 1, "first_on": 17, "closest": 33, "putts": 28, "greenies": 6, "fo_points": 17, "gr_points": 9, "cl_points": 33, "p_points": 36, "holes_scored_total": 67, "carry_in_total": 28, "carry_in_avg": 4.667, "event_rate_per_round": {"first_on": 2.833, "closest": 5.5, "putts": 4.667, "greenies": 1, "three_pt_holes": 0.167, "fo_points": 2.833, "gr_points": 1.5, "cl_points": 5.5, "p_points": 6, "holes_scored": 11.167, "carry_in": 4.667}, "best_round_points": 22, "max_hole_score": 7, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 1, "longest_scoring_streak": 10, "longest_fo_streak": 3, "longest_closest_streak": 9, "longest_putt_streak": 2, "longest_greenie_run": 3, "max_3point_hole_streak": 1, "wins": 4, "win_pct": 66.667, "longest_win_streak": 2, "longest_loss_streak": 1, "favorite_course": "Bridge", "top_partners": ["Kyle", "Robert", "Gary"]}, {"name": "Mark", "rounds_18hole": 6, "eligible_for_awards": false, "total_points_raw": 80, "total_points_norm4": 71.75, "avg_raw": 13.333, "avg_norm4": 11.958, "median_norm4": 12.5, "avg_share_pct": 24.825, "median_share_pct": 23.148, "best_round_norm4": {"date": "2026-12-16", "course": "Bridge", "pts_raw": 23, "pts_norm4": 17.25, "n_players": 3, "share_pct": 43.4}, "best_round_raw": {"date": "2026-12-16", "course": "Bridge", "pts_raw": 23, "pts_norm4": 17.25, "n_players": 3, "share_pct": 43.4}, "standout_moments": [], "round_points_norm4": [13, 8, 12, 17.25, 14, 7.5], "round_points_raw": [13, 8, 12, 23, 14, 10], "three_pt_holes": 0, "first_on": 12, "closest": 34, "putts": 24, "greenies": 3, "fo_points": 12, "gr_points": 6, "cl_points": 35, "p_points": 27, "holes_scored_total": 64, "carry_in_total": 16, "carry_in_avg": 2.667, "event_rate_per_round": {"first_on": 2, "closest": 5.667, "putts": 4, "greenies": 0.5, "three_pt_holes": 0, "fo_points": 2, "gr_points": 1, "cl_points": 5.833, "p_points": 4.5, "holes_scored": 10.667, "carry_in": 2.667}, "best_round_points": 23, "max_hole_score": 6, "max_holes_scored_in_round": 13, "max_3ptr_in_round": 0, "longest_scoring_streak": 8, "longest_fo_streak": 2, "longest_closest_streak": 3, "longest_putt_streak": 3, "longest_greenie_run": 1, "max_3point_hole_streak": 0, "wins": 2, "win_pct": 33.333, "longest_win_streak": 2, "longest_loss_streak": 3, "favorite_course": "Bridge", "top_partners": ["Eric", "Bob", "Walt"]}, {"name": "Dave", "rounds_18hole": 5, "eligible_for_awards": false, "total_points_raw": 54, "total_points_norm4": 50.5, "avg_raw": 10.8, "avg_norm4": 10.1, "median_norm4": 10, "avg_share_pct": 20.154, "median_share_pct": 18.519, "best_round_norm4": {"date": "2026-11-30", "course": "Bridge", "pts_raw": 12, "pts_norm4": 12, "n_players": 4, "share_pct": 22.22}, "best_round_raw": {"date": "2026-12-16", "course": "Bridge", "pts_raw": 14, "pts_norm4": 10.5, "n_players": 3, "share_pct": 26.42}, "standout_moments": [], "round_points_norm4": [12, 10, 10.5, 8, 10], "round_points_raw": [12, 10, 14, 8, 10], "three_pt_holes": 0, "first_on": 10, "closest": 23, "putts": 15, "greenies": 1, "fo_points": 10, "gr_points": 2, "cl_points": 23, "p_points": 19, "holes_scored_total": 43, "carry_in_total": 11, "carry_in_avg": 2.2, "event_rate_per_round": {"first_on": 2, "closest": 4.6, "putts": 3, "greenies": 0.2, "three_pt_holes": 0, "fo_points": 2, "gr_points": 0.4, "cl_points": 4.6, "p_points": 3.8, "holes_scored": 8.6, "carry_in": 2.2}, "best_round_points": 14, "max_hole_score": 4, "max_holes_scored_in_round": 11, "max_3ptr_in_round": 0, "longest_scoring_streak": 5, "longest_fo_streak": 1, "longest_closest_streak": 4, "longest_putt_streak": 2, "longest_greenie_run": 1, "max_3point_hole_streak": 0, "wins": 0, "win_pct": 0, "longest_win_streak": 0, "longest_loss_streak": 5, "favorite_course": "Bridge", "top_partners": ["Nels", "Robert", "Eric"]}, {"name": "Tim", "rounds_18hole": 5, "eligible_for_awards": false, "total_points_raw": 83, "total_points_norm4": 73.25, "avg_raw": 16.6, "avg_norm4": 14.65, "median_norm4": 14.25, "avg_share_pct": 31.845, "median_share_pct": 35.185, "best_round_norm4": {"date": "2026-11-23", "course": "Bridge", "pts_raw": 19, "pts_norm4": 19, "n_players": 4, "share_pct": 35.19}, "best_round_raw": {"date": "2026-12-03", "course": "Bridge", "pts_raw": 20, "pts_norm4": 15, "n_players": 3, "share_pct": 40}, "standout_moments": [], "round_points_norm4": [11, 14.25, 19, 15, 14], "round_points_raw": [11, 19, 19, 20, 14], "three_pt_holes": 0, "first_on": 13, "closest": 32, "putts": 24, "greenies": 5, "fo_points": 14, "gr_points": 8, "cl_points": 32, "p_points": 29, "holes_scored_total": 61, "carry_in_total": 22, "carry_in_avg": 4.4, "event_rate_per_round": {"first_on": 2.6, "closest": 6.4, "putts": 4.8, "greenies": 1, "three_pt_holes": 0, "fo_points": 2.8, "gr_points": 1.6, "cl_points": 6.4, "p_points": 5.8, "holes_scored": 12.2, "carry_in": 4.4}, "best_round_points": 20, "max_hole_score": 3, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 0, "longest_scoring_streak": 8, "longest_fo_streak": 1, "longest_closest_streak": 3, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 0, "wins": 3, "win_pct": 60, "longest_win_streak": 3, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Jeff", "Mike", "Walt"]}, {"name": "Greg", "rounds_18hole": 4, "eligible_for_awards": false, "total_points_raw": 52, "total_points_norm4": 48.5, "avg_raw": 13, "avg_norm4": 12.125, "median_norm4": 11.5, "avg_share_pct": 24.641, "median_share_pct": 25.207, "best_round_norm4": {"date": "2026-04-19", "course": "Bridge", "pts_raw": 15, "pts_norm4": 15, "n_players": 4, "share_pct": 27.78}, "best_round_raw": {"date": "2026-04-19", "course": "Bridge", "pts_raw": 15, "pts_norm4": 15, "n_players": 4, "share_pct": 27.78}, "standout_moments": [], "round_points_norm4": [11, 10.5, 12, 15], "round_points_raw": [11, 14, 12, 15], "three_pt_holes": 0, "first_on": 7, "closest": 25, "putts": 14, "greenies": 3, "fo_points": 7, "gr_points": 4, "cl_points": 25, "p_points": 16, "holes_scored_total": 44, "carry_in_total": 8, "carry_in_avg": 2, "event_rate_per_round": {"first_on": 1.75, "closest": 6.25, "putts": 3.5, "greenies": 0.75, "three_pt_holes": 0, "fo_points": 1.75, "gr_points": 1, "cl_points": 6.25, "p_points": 4, "holes_scored": 11, "carry_in": 2}, "best_round_points": 15, "max_hole_score": 2, "max_holes_scored_in_round": 14, "max_3ptr_in_round": 0, "longest_scoring_streak": 7, "longest_fo_streak": 1, "longest_closest_streak": 3, "longest_putt_streak": 4, "longest_greenie_run": 2, "max_3point_hole_streak": 0, "wins": 2, "win_pct": 50, "longest_win_streak": 2, "longest_loss_streak": 2, "favorite_course": "Bridge", "top_partners": ["Walt", "Bill", "Brian"]}, {"name": "Al", "rounds_18hole": 2, "eligible_for_awards": false, "total_points_raw": 27, "total_points_norm4": 27, "avg_raw": 13.5, "avg_norm4": 13.5, "median_norm4": 13.5, "avg_share_pct": 25, "median_share_pct": 25, "best_round_norm4": {"date": "2026-04-01", "course": "Bridge", "pts_raw": 19, "pts_norm4": 19, "n_players": 4, "share_pct": 35.19}, "best_round_raw": {"date": "2026-04-01", "course": "Bridge", "pts_raw": 19, "pts_norm4": 19, "n_players": 4, "share_pct": 35.19}, "standout_moments": [], "round_points_norm4": [8, 19], "round_points_raw": [8, 19], "three_pt_holes": 0, "first_on": 7, "closest": 9, "putts": 10, "greenies": 0, "fo_points": 7, "gr_points": 0, "cl_points": 9, "p_points": 11, "holes_scored_total": 19, "carry_in_total": 8, "carry_in_avg": 4, "event_rate_per_round": {"first_on": 3.5, "closest": 4.5, "putts": 5, "greenies": 0, "three_pt_holes": 0, "fo_points": 3.5, "gr_points": 0, "cl_points": 4.5, "p_points": 5.5, "holes_scored": 9.5, "carry_in": 4}, "best_round_points": 19, "max_hole_score": 3, "max_holes_scored_in_round": 12, "max_3ptr_in_round": 0, "longest_scoring_streak": 5, "longest_fo_streak": 1, "longest_closest_streak": 3, "longest_putt_streak": 3, "longest_greenie_run": 0, "max_3point_hole_streak": 0, "wins": 1, "win_pct": 50, "longest_win_streak": 1, "longest_loss_streak": 1, "favorite_course": "Bridge", "top_partners": ["Bob", "Gary", "Tony"]}, {"name": "Ryan", "rounds_18hole": 2, "eligible_for_awards": false, "total_points_raw": 32, "total_points_norm4": 24, "avg_raw": 16, "avg_norm4": 12, "median_norm4": 12, "avg_share_pct": 29.63, "median_share_pct": 29.63, "best_round_norm4": {"date": "2026-04-19", "course": "Bridge", "pts_raw": 17, "pts_norm4": 12.75, "n_players": 3, "share_pct": 31.48}, "best_round_raw": {"date": "2026-04-19", "course": "Bridge", "pts_raw": 17, "pts_norm4": 12.75, "n_players": 3, "share_pct": 31.48}, "standout_moments": [], "round_points_norm4": [11.25, 12.75], "round_points_raw": [15, 17], "three_pt_holes": 0, "first_on": 10, "closest": 6, "putts": 10, "greenies": 4, "fo_points": 10, "gr_points": 5, "cl_points": 6, "p_points": 11, "holes_scored_total": 25, "carry_in_total": 7, "carry_in_avg": 3.5, "event_rate_per_round": {"first_on": 5, "closest": 3, "putts": 5, "greenies": 2, "three_pt_holes": 0, "fo_points": 5, "gr_points": 2.5, "cl_points": 3, "p_points": 5.5, "holes_scored": 12.5, "carry_in": 3.5}, "best_round_points": 17, "max_hole_score": 3, "max_holes_scored_in_round": 15, "max_3ptr_in_round": 0, "longest_scoring_streak": 10, "longest_fo_streak": 2, "longest_closest_streak": 2, "longest_putt_streak": 3, "longest_greenie_run": 2, "max_3point_hole_streak": 0, "wins": 0, "win_pct": 0, "longest_win_streak": 0, "longest_loss_streak": 2, "favorite_course": "Unknown", "top_partners": ["Bill", "Tony", "Walt"]}, {"name": "Jim", "rounds_18hole": 1, "eligible_for_awards": false, "total_points_raw": 15, "total_points_norm4": 11.25, "avg_raw": 15, "avg_norm4": 11.25, "median_norm4": 11.25, "avg_share_pct": 30, "median_share_pct": 30, "best_round_norm4": {"date": "2026-12-03", "course": "Bridge", "pts_raw": 15, "pts_norm4": 11.25, "n_players": 3, "share_pct": 30}, "best_round_raw": {"date": "2026-12-03", "course": "Bridge", "pts_raw": 15, "pts_norm4": 11.25, "n_players": 3, "share_pct": 30}, "standout_moments": [], "round_points_norm4": [11.25], "round_points_raw": [15], "three_pt_holes": 0, "first_on": 8, "closest": 4, "putts": 2, "greenies": 1, "fo_points": 8, "gr_points": 1, "cl_points": 4, "p_points": 2, "holes_scored_total": 13, "carry_in_total": 2, "carry_in_avg": 2, "event_rate_per_round": {"first_on": 8, "closest": 4, "putts": 2, "greenies": 1, "three_pt_holes": 0, "fo_points": 8, "gr_points": 1, "cl_points": 4, "p_points": 2, "holes_scored": 13, "carry_in": 2}, "best_round_points": 15, "max_hole_score": 2, "max_holes_scored_in_round": 13, "max_3ptr_in_round": 0, "longest_scoring_streak": 8, "longest_fo_streak": 4, "longest_closest_streak": 1, "longest_putt_streak": 1, "longest_greenie_run": 1, "max_3point_hole_streak": 0, "wins": 0, "win_pct": 0, "longest_win_streak": 0, "longest_loss_streak": 1, "favorite_course": "Bridge", "top_partners": ["Jeff", "Tim"]}, {"name": "Steve", "rounds_18hole": 1, "eligible_for_awards": false, "total_points_raw": 17, "total_points_norm4": 17, "avg_raw": 17, "avg_norm4": 17, "median_norm4": 17, "avg_share_pct": 31.481, "median_share_pct": 31.481, "best_round_norm4": {"date": "2026-11-30", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "best_round_raw": {"date": "2026-11-30", "course": "Bridge", "pts_raw": 17, "pts_norm4": 17, "n_players": 4, "share_pct": 31.48}, "standout_moments": [], "round_points_norm4": [17], "round_points_raw": [17], "three_pt_holes": 0, "first_on": 7, "closest": 4, "putts": 6, "greenies": 0, "fo_points": 7, "gr_points": 0, "cl_points": 4, "p_points": 6, "holes_scored_total": 13, "carry_in_total": 4, "carry_in_avg": 4, "event_rate_per_round": {"first_on": 7, "closest": 4, "putts": 6, "greenies": 0, "three_pt_holes": 0, "fo_points": 7, "gr_points": 0, "cl_points": 4, "p_points": 6, "holes_scored": 13, "carry_in": 4}, "best_round_points": 17, "max_hole_score": 2, "max_holes_scored_in_round": 13, "max_3ptr_in_round": 0, "longest_scoring_streak": 6, "longest_fo_streak": 2, "longest_closest_streak": 1, "longest_putt_streak": 4, "longest_greenie_run": 0, "max_3point_hole_streak": 0, "wins": 1, "win_pct": 100, "longest_win_streak": 1, "longest_loss_streak": 0, "favorite_course": "Bridge", "top_partners": ["Mark", "Tony"]}], "notes_for_llm": ["Do not invent stats. Use only numbers provided.", "Do not rank by raw totals; raw is size-biased.", "Use median_norm4 as the headline \"typical round\" stat; show avg_norm4 and avg_share_pct alongside it.", "Performance highlights should be per-round rates/median/share (min 8 rounds). Do not give total-count awards except Ironman (volume).", "Record awards (best round, longest streak, biggest hole) are single achievements and should be labeled as such.", "Event counts are season totals; show per-round rate for context.", "Only players with eligible_for_awards=true qualify for ranked leaderboards/rate awards (min 8 full 18-hole rounds).", "Include a personal card for every player listed here (including <8 rounds). For <8 rounds add a warm \"limited rounds / glad you were out there\" note and no rank/award claim.", "Bobby and Al must be included warmly (they plan to play more).", "group_standout_moments and player.standout_moments are verified positive unusual/normal scoring findings from the full 18-hole, 3- or 4-player dataset.", "Only 3- and 4-player full 18-hole rounds are included; 2-player rounds are excluded from every stat, award, and highlight.", "No phone numbers or private contact info."]};
+const PLAYERS = Object.fromEntries(PACK.players.map(p => [p.name, p]));
+
+function fmt(n, digits=2) { if (n === null || n === undefined || Number.isNaN(n)) return '—'; return Number(n).toFixed(digits); }
+function fmt1(n){ return fmt(n,1); }
+function fmt2(n){ return fmt(n,2); }
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function roundLabel(br) {
+  if (!br) return '—';
+  return `${fmt2(br.pts_norm4)} norm4 (raw ${fmt1(br.pts_raw)}, ${esc(br.course)}, ${br.date.slice(5)}, ${br.n_players}-player group)`;
+}
+
+function buildHighlights(p) {
+  const lines = [];
+  const br = p.best_round_norm4;
+  const ev = p.event_rate_per_round || {};
+  if (p.eligible_for_awards) {
+    lines.push(`You logged <strong>${p.rounds_18hole}</strong> full 18-hole rounds in 2026 — a steady presence in the group.`);
+    lines.push(`Typical round: <strong>${fmt2(p.median_norm4)}</strong> points (median, 4-player equivalent), averaging <strong>${fmt1(p.avg_share_pct)}%</strong> of the group points. You won <strong>${p.wins}</strong> rounds (${fmt1(p.win_pct)}% win rate) with a longest win streak of <strong>${p.longest_win_streak}</strong>.`);
+  } else {
+    lines.push(`You made your ${p.rounds_18hole} full 18-hole round${p.rounds_18hole===1?'':'s'} count — every round adds to the BBB story.`);
+    if (p.rounds_18hole >= 2) lines.push(`Typical round: <strong>${fmt2(p.median_norm4)}</strong> (median, 4-player equivalent), with <strong>${fmt1(p.avg_share_pct)}%</strong> average point share.`);
+  }
+  if (br) lines.push(`Best day: <strong>${fmt2(br.pts_norm4)}</strong> norm4 on ${esc(br.date)} at ${esc(br.course)} (${br.n_players}-player group, raw ${fmt1(br.pts_raw)}).`);
+  lines.push(`Season totals: <strong>${p.first_on}</strong> First Ons (${fmt2(ev.first_on)}/rd), <strong>${p.closest}</strong> Closest (${fmt2(ev.closest)}/rd), <strong>${p.putts}</strong> Putts (${fmt2(ev.putts)}/rd), <strong>${p.three_pt_holes}</strong> three-point holes.`);
+  lines.push(`Streaks/records: scoring streak <strong>${p.longest_scoring_streak}</strong> holes, FO streak <strong>${p.longest_fo_streak}</strong>, Closest streak <strong>${p.longest_closest_streak}</strong>, Putt streak <strong>${p.longest_putt_streak}</strong>, Greenie run <strong>${p.longest_greenie_run}</strong>, max hole <strong>${p.max_hole_score}</strong> pts.`);
+  if (p.top_partners && p.top_partners.length) lines.push(`Most often in the mix with: <strong>${p.top_partners.map(esc).join(', ')}</strong>.`);
+  return lines.slice(0,6);
+}
+
+function warmNote(p) {
+  if (p.eligible_for_awards) return '';
+  let note = "Limited 2026 rounds — great to have you out there. No ranked award this year (min 8 full 18-hole rounds), but your rounds still count in the book.";
+  if (p.name === 'Bobby' || p.name === 'Al') note = "Limited 2026 rounds — but always great to have you in the group. No ranked award this year (min 8 full 18-hole rounds), and we’re looking forward to seeing you out there more in 2027.";
+  else if (p.rounds_18hole <= 2) note = "Just a short 2026 cameo — glad you made it out. No ranked award this year (min 8 full 18-hole rounds), but the door’s always open.";
+  return `<div class="note-warm">${esc(note)}</div>`;
+}
+
+function standoutBox(p) {
+  const items = p.standout_moments || [];
+  if (!items.length) return '';
+  return `<div class="standout-box"><h3>Standout Moment${items.length>1?'s':''} (2026)</h3><ul>${items.map(s => `<li>${esc(s)}</li>`).join('')}</ul></div>`;
+}
+
+function renderHistogram(p) {
+  const vals = (p.round_points_norm4 || []).slice().filter(v => v !== null && v !== undefined);
+  if (!vals.length) return '<div class="hist-note">No round data.</div>';
+  const maxVal = Math.max(30, Math.ceil(Math.max(...vals) / 5) * 5);
+  const binSize = 3;
+  const bins = [];
+  for (let start = 0; start <= maxVal; start += binSize) bins.push({start, end: start + binSize, count: 0});
+  for (const v of vals) {
+    let idx = Math.floor(v / binSize);
+    if (idx < 0) idx = 0;
+    if (idx >= bins.length) idx = bins.length - 1;
+    bins[idx].count++;
+  }
+  while (bins.length > 1 && bins[bins.length-1].count === 0 && bins[bins.length-2].count === 0) bins.pop();
+  const maxCount = Math.max(1, ...bins.map(b => b.count));
+  const W = 720, H = 240, pad = {l: 36, r: 16, t: 14, b: 34};
+  const iw = W - pad.l - pad.r, ih = H - pad.t - pad.b;
+  const barW = iw / bins.length;
+  const y = c => pad.t + ih - (c / maxCount) * ih;
+  const x = i => pad.l + i * barW;
+  let bars = '';
+  bins.forEach((b, i) => {
+    const bh = (b.count / maxCount) * ih;
+    const bx = x(i) + 2, by = pad.t + ih - bh, bw = Math.max(2, barW - 4);
+    const fill = b.count > 0 ? '#7fb59a' : '#eef3ef';
+    bars += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(0,bh).toFixed(1)}" rx="3" fill="${fill}" />`;
+    if (b.count > 0) bars += `<text x="${(bx + bw/2).toFixed(1)}" y="${(by - 4).toFixed(1)}" text-anchor="middle" font-size="10" font-family="Arial" fill="#567">${b.count}</text>`;
+    if (i % 2 === 0 || bins.length <= 10) bars += `<text x="${(bx + bw/2).toFixed(1)}" y="${(H - 8).toFixed(1)}" text-anchor="middle" font-size="10" font-family="Arial" fill="#6a7a72">${b.start}</text>`;
+  });
+  let yTicks = '';
+  for (let t = 0; t <= maxCount; t += Math.max(1, Math.ceil(maxCount/4))) {
+    const yy = y(t);
+    yTicks += `<line x1="${pad.l}" y1="${yy.toFixed(1)}" x2="${(W-pad.r).toFixed(1)}" y2="${yy.toFixed(1)}" stroke="#e6ece8" stroke-width="1"/>`;
+    yTicks += `<text x="${(pad.l-6).toFixed(1)}" y="${(yy+3).toFixed(1)}" text-anchor="end" font-size="10" font-family="Arial" fill="#6a7a72">${t}</text>`;
+  }
+  function xForVal(v){ return pad.l + (v / binSize) * barW; }
+  const med = p.median_norm4, mean = p.avg_norm4;
+  let markers = '';
+  if (med !== null && med !== undefined) {
+    const mx = xForVal(med);
+    markers += `<line x1="${mx.toFixed(1)}" y1="${pad.t}" x2="${mx.toFixed(1)}" y2="${(pad.t+ih).toFixed(1)}" stroke="#d4a83a" stroke-width="2" stroke-dasharray="5,3"/>`;
+    markers += `<text x="${Math.min(W-pad.r-20, mx+4).toFixed(1)}" y="${(pad.t+10).toFixed(1)}" font-size="10" font-family="Arial" fill="#a06a00">median ${fmt2(med)}</text>`;
+  }
+  if (mean !== null && mean !== undefined) {
+    const mx = xForVal(mean);
+    markers += `<line x1="${mx.toFixed(1)}" y1="${pad.t}" x2="${mx.toFixed(1)}" y2="${(pad.t+ih).toFixed(1)}" stroke="#1f5c3a" stroke-width="1.5" stroke-dasharray="3,3"/>`;
+    markers += `<text x="${Math.min(W-pad.r-20, mx+4).toFixed(1)}" y="${(pad.t+22).toFixed(1)}" font-size="10" font-family="Arial" fill="#1f5c3a">mean ${fmt2(mean)}</text>`;
+  }
+  const axisLabel = `<text x="${(pad.l + iw/2).toFixed(1)}" y="${(H-0).toFixed(1)}" text-anchor="middle" font-size="10" font-family="Arial" fill="#6a7a72">Points per round (4-player equivalent, bin size ${binSize})</text>`;
+  return `<svg class="hist-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of round points for ${esc(p.name)}">
+    ${yTicks}${bars}${markers}
+    <line x1="${pad.l}" y1="${pad.t+ih}" x2="${W-pad.r}" y2="${pad.t+ih}" stroke="#b9cdc2" />
+    <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ih}" stroke="#b9cdc2" />
+    ${axisLabel}
+  </svg>`;
+}
+
+function renderPlayer(name) {
+  const p = PLAYERS[name];
+  const container = document.getElementById('playerView');
+  if (!p) { container.innerHTML = '<p>Player not found.</p>'; return; }
+  const br = p.best_round_norm4;
+  const ev = p.event_rate_per_round || {};
+  const eligibleBadge = p.eligible_for_awards
+    ? `<span class="badge green">Eligible for ranked awards (8+ full 18-hole rounds)</span>`
+    : `<span class="badge">Personal card · &lt; 8 full 18-hole rounds</span>`;
+
+  container.innerHTML = `
+    <div class="card-hero">
+      <div>
+        <h3 class="card-name">${esc(p.name)}</h3>
+        <div class="card-sub">2026 BBB recap · full 18-hole, 3–4 player rounds only · points shown as 4-player equivalent where noted</div>
+      </div>
+      ${eligibleBadge}
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="stat-label">Rounds</div><div class="stat-value">${p.rounds_18hole}</div><div class="stat-note">Full 18-hole</div></div>
+      <div class="stat"><div class="stat-label">Typical round</div><div class="stat-value">${fmt2(p.median_norm4)}</div><div class="stat-note">Median norm4</div></div>
+      <div class="stat"><div class="stat-label">Avg / Share</div><div class="stat-value">${fmt2(p.avg_norm4)}</div><div class="stat-note">${fmt1(p.avg_share_pct)}% avg share</div></div>
+      <div class="stat"><div class="stat-label">Wins</div><div class="stat-value">${p.wins}</div><div class="stat-note">${fmt1(p.win_pct)}% win rate</div></div>
+      <div class="stat"><div class="stat-label">Best round</div><div class="stat-value">${br ? fmt2(br.pts_norm4) : '—'}</div><div class="stat-note">${br ? `${esc(br.date.slice(5))} ${esc(br.course)} ${br.n_players}p` : ''}</div></div>
+      <div class="stat"><div class="stat-label">3-Pt holes</div><div class="stat-value">${p.three_pt_holes}</div><div class="stat-note">${fmt2(ev.three_pt_holes)} / round</div></div>
+    </div>
+
+    ${warmNote(p)}
+    ${standoutBox(p)}
+
+    <div class="histogram-wrap">
+      <h3>Round Points Distribution</h3>
+      <div class="hist-note">Each bar = number of full 18-hole rounds in that score range (4-player-equivalent points). Line shows your typical (median) round.</div>
+      ${renderHistogram(p)}
+      <div class="hist-legend">
+        <span><span class="swatch" style="background:#7fb59a;"></span>Rounds in range</span>
+        <span><span class="swatch" style="background:#d4a83a;"></span>Median (typical)</span>
+        <span><span class="swatch" style="background:#1f5c3a;"></span>Mean</span>
+      </div>
+    </div>
+
+    <div class="detail-grid">
+      <div class="detail-box">
+        <h3>2026 Highlights</h3>
+        <ul class="detail-list">${buildHighlights(p).map(li => `<li>${li}</li>`).join('')}</ul>
+      </div>
+      <div class="detail-box">
+        <h3>Round &amp; Event Details</h3>
+        <div class="kv">
+          <div class="k">Best round (normalized)</div><div>${roundLabel(p.best_round_norm4)}</div>
+          <div class="k">Best round (raw)</div><div>${roundLabel(p.best_round_raw)}</div>
+          <div class="k">Wins / Win %</div><div><strong>${p.wins}</strong> wins in ${p.rounds_18hole} rounds (${fmt1(p.win_pct)}%) · win streak ${p.longest_win_streak} · loss streak ${p.longest_loss_streak}</div>
+          <div class="k">First Ons</div><div><strong>${p.first_on}</strong> total (${fmt2(ev.first_on)}/rd) · points ${p.fo_points} (${fmt2(ev.fo_points)}/rd) · FO streak ${p.longest_fo_streak}</div>
+          <div class="k">Closest</div><div><strong>${p.closest}</strong> total (${fmt2(ev.closest)}/rd) · points ${p.cl_points} (${fmt2(ev.cl_points)}/rd) · closest streak ${p.longest_closest_streak}</div>
+          <div class="k">Putts made</div><div><strong>${p.putts}</strong> total (${fmt2(ev.putts)}/rd) · points ${p.p_points} (${fmt2(ev.p_points)}/rd) · putt streak ${p.longest_putt_streak}</div>
+          <div class="k">Greenies</div><div><strong>${p.greenies}</strong> total (${fmt2(ev.greenies)}/rd) · points ${p.gr_points} (${fmt2(ev.gr_points)}/rd) · greenie run ${p.longest_greenie_run}</div>
+          <div class="k">Carry-in / Holes scored</div><div>Carry-in ${p.carry_in_total} pts (${fmt2(ev.carry_in)}/rd) · holes scored ${p.holes_scored_total} (${fmt2(ev.holes_scored)}/rd)</div>
+          <div class="k">Streaks / records</div><div>Scoring streak ${p.longest_scoring_streak} · 3-pt hole streak ${p.max_3point_hole_streak} · max 3-pt holes in round ${p.max_3ptr_in_round} · max hole ${p.max_hole_score} pts · max holes scored in round ${p.max_holes_scored_in_round}</div>
+          <div class="k">Favorite course</div><div>${esc(p.favorite_course || '—')}</div>
+          <div class="k">Most-played partners</div><div>${(p.top_partners && p.top_partners.length) ? p.top_partners.map(esc).join(', ') : '—'}</div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function showSelection(val) {
+  const lb = document.getElementById('leaderboardView');
+  const pv = document.getElementById('playerView');
+  if (val === '__ALL__') { lb.classList.remove('hidden'); pv.classList.add('hidden'); }
+  else { lb.classList.add('hidden'); pv.classList.remove('hidden'); renderPlayer(val); }
+}
+document.getElementById('playerSelect').addEventListener('change', (e) => showSelection(e.target.value));
+showSelection(document.getElementById('playerSelect').value);
+</script>
+</body>
+</html>
